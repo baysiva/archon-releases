@@ -14,22 +14,29 @@
 
 [![Version](https://img.shields.io/badge/version-2.3.0-2ea44f?style=for-the-badge)](https://github.com/baysiva/archon-releases/releases/tag/v2.3.0)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0-blue?style=for-the-badge)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#python-wheel-dans-un-venv)
-[![Kali Linux](https://img.shields.io/badge/Kali_Linux-test%C3%A9-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](#kali-linux-debian-ubuntu)
+[![Kali Linux](https://img.shields.io/badge/Kali_Linux-test%C3%A9-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](#kali-linux-parrot-os-debian-ubuntu)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-test%C3%A9-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](#arch-linux-blackarch-manjaro-endeavouros)
 
-[![Linux](https://img.shields.io/badge/Linux-x86__64%20%7C%20arm64-FCC624?style=flat-square&logo=linux&logoColor=black)](#installation)
+[![Linux](https://img.shields.io/badge/Linux-x86__64%20%7C%20arm64-FCC624?style=flat-square&logo=linux&logoColor=black)](#linux)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#windows)
 [![macOS](https://img.shields.io/badge/macOS-Intel%20%7C%20Apple%20Silicon-000000?style=flat-square&logo=apple&logoColor=white)](#macos)
 [![Docker](https://img.shields.io/badge/Docker-HTTPS-2496ED?style=flat-square&logo=docker&logoColor=white)](#docker)
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#python)
 [![Téléchargements](https://img.shields.io/github/downloads/baysiva/archon-releases/total?style=flat-square&label=t%C3%A9l%C3%A9chargements&color=orange)](https://github.com/baysiva/archon-releases/releases)
 
-[Installation](#installation) •
+**[Linux](#linux)** •
+**[Windows](#windows)** •
+**[macOS](#macos)** •
+**[Docker](#docker)** •
+**[Python](#python)**
+
 [Utilisation](#utilisation) •
 [Commandes](#commandes) •
 [Modes](#modes-de-compression) •
 [Éditions](#éditions) •
 [Performances](#performances) •
-[Sécurité](#intégrité-et-sécurité)
+[Sécurité](#intégrité-et-sécurité) •
+[Désinstallation](#désinstallation)
 
 </div>
 
@@ -55,86 +62,92 @@ streaming en direct, et se décompresse jusque dans le navigateur.
 ```
 
 ```text
-Paquet        : archon
-Version       : 2.3.0
-Section       : utils
-Binaires      : archon, archon-desktop
-Dépendances   : libc6 (>= 2.35), libx11-6, libxft2, libxss1, libfontconfig1
-Architectures : amd64, arm64
-Testé sur     : Kali GNU/Linux Rolling 2026.3, Debian 12/13, Ubuntu 22.04/24.04
+Outil         : ARCHON 2.3.0 (édition full)
+Binaires      : archon (ligne de commande), archon-desktop (application)
+Paquets       : archon (.deb) · archon-bin (pacman) · AppImage · .tar.gz
+                setup.exe · .zip · .dmg · image Docker · .whl · .pyz
+Architectures : x86_64 / amd64, arm64 / aarch64
+Testé sur     : Kali GNU/Linux Rolling 2026.3, Arch Linux, Debian 12/13, Ubuntu 22.04/24.04
 Licence       : GPL-3.0
 ```
 
 ## Téléchargements
 
 Tous les fichiers sont sur la page
-**[Releases › v2.3.0](https://github.com/baysiva/archon-releases/releases/tag/v2.3.0)**.
-Les liens sont publics : aucun compte GitHub n'est nécessaire.
+**[Releases › v2.3.0](https://github.com/baysiva/archon-releases/releases/tag/v2.3.0)**,
+en accès public : aucun compte GitHub n'est nécessaire. Les paquets, les
+installateurs et l'image Docker embarquent leur propre Python : rien d'autre à
+installer. Choisissez votre système :
 
-| Système | Architecture | Fichier | Taille |
-| --- | --- | --- | ---: |
-| Kali Linux, Debian, Ubuntu | x86_64 | [`archon_2.3.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_2.3.0_amd64.deb) | 21,5 Mo |
-| Kali Linux, Debian, Ubuntu | arm64 | [`archon_2.3.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_2.3.0_arm64.deb) | 20,3 Mo |
-| Toute distribution Linux | x86_64 | [`ARCHON-2.3.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-x86_64.AppImage) | 31,3 Mo |
-| Toute distribution Linux | aarch64 | [`ARCHON-2.3.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-aarch64.AppImage) | 30,2 Mo |
-| Linux sans droits root | x86_64 | [`archon-2.3.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-x86_64.tar.gz) | 33,0 Mo |
-| Linux sans droits root | arm64 | [`archon-2.3.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-arm64.tar.gz) | 32,0 Mo |
-| Windows 10/11 (installateur) | x64 | [`ARCHON-2.3.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64-setup.exe) | 12,9 Mo |
-| Windows 10/11 (portable) | x64 | [`ARCHON-2.3.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64.zip) | 16,2 Mo |
-| macOS 11+ | Apple Silicon | [`ARCHON-2.3.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-macos-arm64.dmg) | 17,6 Mo |
-| macOS 10.15+ | Intel | [`ARCHON-2.3.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-macos-x86_64.dmg) | 17,7 Mo |
-| Docker (image complète, HTTPS) | amd64 | [`archon-2.3.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-docker-full-amd64.tar.gz) | 44,1 Mo |
-| Python 3.11+ | toutes | wheels `.whl` et applications `.pyz` des 4 [éditions](#éditions) | < 0,4 Mo |
-| Sommes de contrôle | — | [`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/SHA256SUMS.txt) | — |
+| Système | Fichier | Aller à |
+| --- | --- | --- |
+| Kali Linux, Parrot OS, Debian, Ubuntu | `.deb` | [Linux › Kali, Debian](#kali-linux-parrot-os-debian-ubuntu) |
+| Arch Linux, BlackArch, Manjaro, EndeavourOS | `.pkg.tar.zst` | [Linux › Arch](#arch-linux-blackarch-manjaro-endeavouros) |
+| Fedora, openSUSE et autres distributions | AppImage | [Linux › Autres](#autres-distributions-appimage) |
+| Linux sans droits root | `.tar.gz` | [Linux › Sans root](#sans-droits-root-targz) |
+| Windows 10 et 11 | `setup.exe`, `.zip` | [Windows](#windows) |
+| macOS (Apple Silicon, Intel) | `.dmg` | [macOS](#macos) |
+| Serveur HTTPS | image Docker | [Docker](#docker) |
+| Toute plateforme avec Python 3.11+ | `.whl`, `.pyz` | [Python](#python) |
 
-Les installateurs, les paquets Linux et l'image Docker embarquent leur propre
-Python : rien d'autre à installer.
+Sommes de contrôle de tous les fichiers :
+[`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/SHA256SUMS.txt)
+(voir [Intégrité et sécurité](#intégrité-et-sécurité)).
 
-## Installation
+---
 
-### Kali Linux, Debian, Ubuntu
+## Linux
+
+| Format | Distributions | x86_64 | arm64 / aarch64 |
+| --- | --- | --- | --- |
+| `.deb` | Kali, Parrot, Debian, Ubuntu | [`archon_2.3.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_2.3.0_amd64.deb) · 21,5 Mo | [`archon_2.3.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_2.3.0_arm64.deb) · 20,3 Mo |
+| `pacman` | Arch, BlackArch, Manjaro, EndeavourOS | [`archon-bin-2.3.0-1-x86_64.pkg.tar.zst`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-bin-2.3.0-1-x86_64.pkg.tar.zst) · 31,6 Mo | [`PKGBUILD`](arch/PKGBUILD) (construction locale) |
+| AppImage | toutes | [`ARCHON-2.3.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-x86_64.AppImage) · 31,3 Mo | [`ARCHON-2.3.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-aarch64.AppImage) · 30,2 Mo |
+| `.tar.gz` | toutes, sans root | [`archon-2.3.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-x86_64.tar.gz) · 33,0 Mo | [`archon-2.3.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-arm64.tar.gz) · 32,0 Mo |
+
+Tous les formats Linux installent les commandes `archon` (ligne de commande)
+et `archon-desktop` (application de bureau) et demandent glibc 2.35 ou plus
+récente.
+
+### Kali Linux, Parrot OS, Debian, Ubuntu
 
 ```sh
 curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_2.3.0_amd64.deb
 sudo apt install ./archon_2.3.0_amd64.deb
-archon --version
+archon --version                     # ARCHON 2.3.0 (full edition, archon-engine)
+archon-desktop                       # application de bureau
 ```
 
 Sur arm64, remplacer `amd64` par `arm64`. Le paquet installe le programme dans
-`/opt/archon`, les commandes `archon` et `archon-desktop` dans `/usr/bin`, une
-entrée dans le menu des applications et le type MIME `.archon`. Il demande
-glibc 2.35 ou plus récente.
+`/opt/archon`, les commandes dans `/usr/bin`, une entrée dans le menu des
+applications et le type MIME `.archon`. Le `./` devant le nom du fichier est
+nécessaire : sans lui, `apt` cherche un paquet dans les dépôts.
 
-### Python (wheel) dans un venv
-
-Kali et Debian protègent le Python du système (PEP 668) : `pip install` y est
-refusé hors d'un environnement virtuel. Installer dans un venv :
+### Arch Linux, BlackArch, Manjaro, EndeavourOS
 
 ```sh
-sudo apt install python3-venv          # Kali, Debian, Ubuntu
-python3 -m venv ~/.venvs/archon
-~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_engine-2.3.0-py3-none-any.whl
-~/.venvs/archon/bin/archon --version
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-bin-2.3.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./archon-bin-2.3.0-1-x86_64.pkg.tar.zst
+archon --version
 ```
 
-Sous Windows ou macOS avec Python 3.11+, la même URL fonctionne avec
-`python -m pip install`. pip installe aussi Click et, avant Python 3.14,
-`backports.zstd`.
-
-### Fichier unique .pyz
-
-Une seule application, Click inclus, à lancer avec Python 3.11+ :
+Le paquet `archon-bin` installe le programme dans `/opt/archon`, les commandes
+dans `/usr/bin`, l'entrée de menu, les icônes et le type MIME `.archon` ;
+pacman ajoute les dépendances (`libx11`, `libxft`, `libxss`, `fontconfig`).
+Pour le construire soi-même, par exemple sur aarch64, avec le
+[`PKGBUILD`](arch/PKGBUILD) de ce dépôt (il télécharge l'archive Linux publiée
+et vérifie son SHA-256) :
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-full-2.3.0.pyz
-python3 archon-full-2.3.0.pyz --version
+git clone https://github.com/baysiva/archon-releases.git
+cd archon-releases/arch
+makepkg -si
 ```
 
-Le `.pyz` n'embarque aucun module compilé : sous Python 3.14 il utilise le zstd
-intégré ; avant 3.14, `backports.zstd` s'il est installé, sinon il écrit en zlib
-et refuse les archives zstd avec un message explicite.
+### Autres distributions (AppImage)
 
-### AppImage
+Fedora, openSUSE et toute distribution avec glibc 2.35+ : un seul fichier,
+sans installation.
 
 ```sh
 curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-x86_64.AppImage
@@ -143,26 +156,35 @@ chmod +x ARCHON-2.3.0-x86_64.AppImage
 ./ARCHON-2.3.0-x86_64.AppImage --cli --version       # ligne de commande
 ```
 
-Sans FUSE (conteneur, système minimal) : préfixer par
-`APPIMAGE_EXTRACT_AND_RUN=1`.
+Sur arm64, prendre `ARCHON-2.3.0-aarch64.AppImage`. Sans FUSE (conteneur,
+système minimal) : préfixer par `APPIMAGE_EXTRACT_AND_RUN=1`.
 
-### Sans droits root
+### Sans droits root (.tar.gz)
 
 ```sh
 curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-x86_64.tar.gz
 tar -xzf archon-2.3.0-linux-x86_64.tar.gz
 ./archon-2.3.0-linux-x86_64/install.sh              # dans ~/.local ; --prefix DIR pour changer
+archon --version
 ```
 
 Ajouter `~/.local/bin` au `PATH` si la commande `archon` n'est pas trouvée.
+Installation pour tout le système : `sudo ./archon-2.3.0-linux-x86_64/install.sh --prefix /usr/local`.
 
-### Windows
+---
 
-Télécharger [`ARCHON-2.3.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64-setup.exe)
-et le lancer, ou depuis PowerShell :
+## Windows
+
+| Fichier | Usage | Taille |
+| --- | --- | ---: |
+| [`ARCHON-2.3.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64-setup.exe) | Installateur, Windows 10 et 11 x64 | 12,9 Mo |
+| [`ARCHON-2.3.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64.zip) | Version portable, sans installation | 16,2 Mo |
+
+Télécharger l'installateur et le lancer, ou depuis PowerShell :
 
 ```powershell
 Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64-setup.exe -OutFile ARCHON-setup.exe
+Get-FileHash .\ARCHON-setup.exe -Algorithm SHA256      # comparer avec SHA256SUMS.txt
 .\ARCHON-setup.exe
 ```
 
@@ -170,20 +192,45 @@ Installation par utilisateur, sans droits administrateur : menu Démarrer,
 association `.archon`, « Compresser avec ARCHON » dans le menu contextuel et,
 en option, la commande `archon` dans le `PATH`. L'installateur n'est pas
 signé : dans SmartScreen, choisir « Informations complémentaires » puis
-« Exécuter quand même ». Version portable : extraire le `.zip` et lancer
-`archon-desktop.exe` (`archon.exe` pour la ligne de commande).
+« Exécuter quand même ».
 
-### macOS
+Version portable :
 
-Ouvrir le `.dmg` (`arm64` pour Apple Silicon, `x86_64` pour Intel) et glisser
-ARCHON dans Applications. L'application n'est pas notariée : au premier
-lancement, Réglages Système › Confidentialité et sécurité › « Ouvrir quand
-même » (macOS 15), ou clic droit › « Ouvrir » (versions antérieures). Si macOS
+```powershell
+Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-windows-x64.zip -OutFile ARCHON.zip
+Expand-Archive ARCHON.zip -DestinationPath .
+.\ARCHON-2.3.0\archon.exe --version                     # ligne de commande
+.\ARCHON-2.3.0\archon-desktop.exe                       # application de bureau
+```
+
+---
+
+## macOS
+
+| Fichier | Mac | Taille |
+| --- | --- | ---: |
+| [`ARCHON-2.3.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-macos-arm64.dmg) | Apple Silicon (M1 à M4), macOS 11+ | 17,6 Mo |
+| [`ARCHON-2.3.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-macos-x86_64.dmg) | Intel, macOS 10.15+ | 17,7 Mo |
+
+Ouvrir le `.dmg` et glisser ARCHON dans Applications, ou depuis le Terminal
+(remplacer `arm64` par `x86_64` sur un Mac Intel) :
+
+```sh
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/ARCHON-2.3.0-macos-arm64.dmg
+hdiutil attach -nobrowse -mountpoint /tmp/archon-dmg ARCHON-2.3.0-macos-arm64.dmg
+cp -R /tmp/archon-dmg/ARCHON.app /Applications/
+hdiutil detach /tmp/archon-dmg
+/Applications/ARCHON.app/Contents/MacOS/archon --version
+sudo ln -sf /Applications/ARCHON.app/Contents/MacOS/archon /usr/local/bin/archon   # commande archon
+```
+
+L'application n'est pas notariée : au premier lancement depuis le Finder,
+Réglages Système › Confidentialité et sécurité › « Ouvrir quand même »
+(macOS 15), ou clic droit › « Ouvrir » (versions antérieures). Si macOS
 indique que l'application est endommagée :
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/ARCHON.app
-/Applications/ARCHON.app/Contents/MacOS/archon --version    # ligne de commande
 ```
 
 > [!NOTE]
@@ -191,7 +238,13 @@ xattr -dr com.apple.quarantine /Applications/ARCHON.app
 > croisée et n'ont pas encore été validés sur un Mac physique. Vos retours sont
 > les bienvenus dans les [issues](https://github.com/baysiva/archon-releases/issues).
 
-### Docker
+---
+
+## Docker
+
+| Fichier | Image | Taille |
+| --- | --- | ---: |
+| [`archon-2.3.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-docker-full-amd64.tar.gz) | `archon:2.3.0-full`, amd64, HTTPS | 44,1 Mo |
 
 ```sh
 curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-docker-full-amd64.tar.gz
@@ -215,6 +268,58 @@ docker exec archon archon service add-key alice                     # affiche la
 
 La ligne de commande est aussi disponible dans l'image :
 `docker run -i --rm archon:2.3.0-full compress - -o - < fichier > fichier.archon`.
+
+---
+
+## Python
+
+Pour toute plateforme avec Python 3.11 ou plus récent. Ces fichiers contiennent
+l'édition **full** ; les éditions plus légères sont listées dans
+[Éditions](#éditions).
+
+| Fichier | Usage | Taille |
+| --- | --- | ---: |
+| [`archon_engine-2.3.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_engine-2.3.0-py3-none-any.whl) | Paquet pip | < 0,4 Mo |
+| [`archon-full-2.3.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-full-2.3.0.pyz) | Application en un seul fichier | < 0,4 Mo |
+
+### Wheel dans un venv
+
+Kali et Debian protègent le Python du système (PEP 668) : `pip install` y est
+refusé hors d'un environnement virtuel.
+
+Linux et macOS :
+
+```sh
+sudo apt install python3-venv          # Kali, Debian, Ubuntu uniquement
+python3 -m venv ~/.venvs/archon
+~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_engine-2.3.0-py3-none-any.whl
+~/.venvs/archon/bin/archon --version
+```
+
+Windows (PowerShell) :
+
+```powershell
+py -m venv $HOME\venvs\archon
+& $HOME\venvs\archon\Scripts\pip.exe install https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon_engine-2.3.0-py3-none-any.whl
+& $HOME\venvs\archon\Scripts\archon.exe --version
+```
+
+pip installe aussi Click et, avant Python 3.14, `backports.zstd`.
+
+### Fichier unique .pyz
+
+Une seule application, Click inclus :
+
+```sh
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-full-2.3.0.pyz
+python3 archon-full-2.3.0.pyz --version
+```
+
+Le `.pyz` n'embarque aucun module compilé : sous Python 3.14 il utilise le zstd
+intégré ; avant 3.14, `backports.zstd` s'il est installé, sinon il écrit en zlib
+et refuse les archives zstd avec un message explicite.
+
+---
 
 ## Utilisation
 
@@ -422,25 +527,29 @@ Get-FileHash .\ARCHON-2.3.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
 
 ## Configuration requise
 
-| Plateforme | Minimum |
-| --- | --- |
-| Linux (`.deb`, AppImage, `.tar.gz`) | x86_64 ou arm64, glibc 2.35+ : Kali Rolling, Debian 12+, Ubuntu 22.04+ |
-| Windows | Windows 10 ou 11, x64 |
-| macOS | 10.15+ sur Intel, 11+ sur Apple Silicon |
-| Python (`.whl`, `.pyz`) | Python 3.11+ ; zstd intégré à partir de 3.14 |
-| Docker | amd64 ; port 8443 |
+| Système | Format | Minimum |
+| --- | --- | --- |
+| Kali, Parrot, Debian, Ubuntu | `.deb` | x86_64 ou arm64, glibc 2.35+ : Kali Rolling, Debian 12+, Ubuntu 22.04+ |
+| Arch, BlackArch, Manjaro, EndeavourOS | `pacman` | x86_64 (paquet) ; aarch64 avec le `PKGBUILD` |
+| Autres distributions Linux | AppImage, `.tar.gz` | x86_64 ou arm64, glibc 2.35+ |
+| Windows | `setup.exe`, `.zip` | Windows 10 ou 11, x64 |
+| macOS | `.dmg` | 10.15+ sur Intel, 11+ sur Apple Silicon |
+| Docker | image | amd64 ; port 8443 |
+| Python | `.whl`, `.pyz` | Python 3.11+ ; zstd intégré à partir de 3.14 |
 
 ## Désinstallation
 
-```sh
-sudo apt remove archon                                    # paquet .deb
-./archon-2.3.0-linux-x86_64/install.sh --uninstall        # archive .tar.gz
-rm -rf ~/.venvs/archon                                    # venv Python
-docker rm -f archon && docker volume rm archon-data       # Docker (supprime aussi les données)
-```
-
-Windows : Paramètres › Applications › ARCHON › Désinstaller. macOS : placer
-ARCHON dans la corbeille.
+| Installé avec | Commande |
+| --- | --- |
+| `.deb` (Kali, Debian, Ubuntu) | `sudo apt remove archon` |
+| `pacman` (Arch et dérivées) | `sudo pacman -R archon-bin` |
+| AppImage | supprimer le fichier `.AppImage` |
+| `.tar.gz` | `./archon-2.3.0-linux-x86_64/install.sh --uninstall` |
+| Windows (installateur) | Paramètres › Applications › ARCHON › Désinstaller |
+| Windows (portable) | supprimer le dossier `ARCHON-2.3.0` |
+| macOS | `rm -rf /Applications/ARCHON.app` et, si créé, `sudo rm /usr/local/bin/archon` |
+| Docker | `docker rm -f archon && docker volume rm archon-data` (supprime aussi les données) |
+| Python | `rm -rf ~/.venvs/archon` |
 
 ## Signaler un problème
 
