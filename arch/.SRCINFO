@@ -1,6 +1,6 @@
 pkgbase = archon-bin
 	pkgdesc = Compression sans perte par blocs (zstd/lzma) : CLI, application de bureau, service web et diffusion en direct
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/baysiva/archon-releases
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = archon-bin
 	conflicts = archon
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e6386a4ce1a541ea095a12435a3e8f8d2d7bb4ec1d79018f167aa2b227293ad4
-	source_aarch64 = https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = aa4c4752d88ef1f3221e7b24d1474fe9be58500d8a4b6c318fb2bb937abe7d5b
+	source_x86_64 = https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = dca02eedf2205ff79359fdd7a6f1bdf2081412b3d5245c6a6019ab49653cf702
+	source_aarch64 = https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = a43872f941aac07de9ad459b3e11bad5534b82a3a5b41e2e49dc4aeb24e1b388
 
 pkgname = archon-bin
