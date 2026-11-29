@@ -1,0 +1,24 @@
+pkgbase = archon-bin
+	pkgdesc = Compression sans perte par blocs (zstd/lzma) : CLI, application de bureau, service web et diffusion en direct
+	pkgver = 2.3.0
+	pkgrel = 1
+	url = https://github.com/baysiva/archon-releases
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = libx11
+	depends = libxft
+	depends = libxss
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	provides = archon
+	conflicts = archon
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e6386a4ce1a541ea095a12435a3e8f8d2d7bb4ec1d79018f167aa2b227293ad4
+	source_aarch64 = https://github.com/baysiva/archon-releases/releases/download/v2.3.0/archon-2.3.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = aa4c4752d88ef1f3221e7b24d1474fe9be58500d8a4b6c318fb2bb937abe7d5b
+
+pkgname = archon-bin

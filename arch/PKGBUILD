@@ -1,0 +1,38 @@
+# Maintainer: ivan-14-dev <193777947+ivan-14-dev@users.noreply.github.com>
+#
+# Paquet Arch Linux d'ARCHON construit à partir des binaires publiés sur
+# https://github.com/baysiva/archon-releases (aucune compilation).
+#   makepkg -si          # construire et installer
+#   sudo pacman -R archon-bin
+
+pkgname=archon-bin
+pkgver=2.3.0
+pkgrel=1
+pkgdesc="Compression sans perte par blocs (zstd/lzma) : CLI, application de bureau, service web et diffusion en direct"
+arch=('x86_64' 'aarch64')
+url="https://github.com/baysiva/archon-releases"
+license=('GPL-3.0-only')
+depends=('glibc' 'libx11' 'libxft' 'libxss' 'fontconfig' 'hicolor-icon-theme')
+provides=('archon')
+conflicts=('archon')
+options=('!strip' '!debug')
+_base="https://github.com/baysiva/archon-releases/releases/download/v${pkgver}"
+source_x86_64=("${_base}/archon-${pkgver}-linux-x86_64.tar.gz")
+source_aarch64=("${_base}/archon-${pkgver}-linux-arm64.tar.gz")
+sha256sums_x86_64=('e6386a4ce1a541ea095a12435a3e8f8d2d7bb4ec1d79018f167aa2b227293ad4')
+sha256sums_aarch64=('aa4c4752d88ef1f3221e7b24d1474fe9be58500d8a4b6c318fb2bb937abe7d5b')
+
+package() {
+  cd "${srcdir}"/archon-${pkgver}-linux-*/
+
+  install -d "${pkgdir}/opt/archon" "${pkgdir}/usr/bin" "${pkgdir}/usr/share"
+  cp -a app/. "${pkgdir}/opt/archon/"
+  ln -s /opt/archon/archon "${pkgdir}/usr/bin/archon"
+  ln -s /opt/archon/archon-desktop "${pkgdir}/usr/bin/archon-desktop"
+
+  # Entrée de menu, icônes et type MIME application/x-archon (*.archon)
+  cp -a share/. "${pkgdir}/usr/share/"
+  chmod -R u=rwX,go=rX "${pkgdir}/usr/share"
+
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
