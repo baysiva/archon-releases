@@ -134,6 +134,8 @@ archon --version
 Le paquet `archon-bin` installe le programme dans `/opt/archon`, les commandes
 dans `/usr/bin`, l'entrée de menu, les icônes et le type MIME `.archon` ;
 pacman ajoute les dépendances (`libx11`, `libxft`, `libxss`, `fontconfig`).
+Le paquet n'est pas signé : le télécharger d'abord comme ci-dessus, car
+`pacman -U <URL>` exige une signature `.sig`.
 Pour le construire soi-même, par exemple sur aarch64, avec le
 [`PKGBUILD`](arch/PKGBUILD) de ce dépôt (il télécharge l'archive Linux publiée
 et vérifie son SHA-256) :
