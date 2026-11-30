@@ -7,12 +7,12 @@
 ██╔══██║██╔══██╗██║     ██╔══██║██║   ██║██║╚██╗██║
 ██║  ██║██║  ██║╚██████╗██║  ██║╚██████╔╝██║ ╚████║
 ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
-   lossless block compression · transfer · live  v2.5.0
+   lossless block compression · transfer · live  v2.6.0
 ```
 
 ### Compression sans perte par blocs vérifiés · Transfert HTTPS · Streaming en direct
 
-[![Version](https://img.shields.io/badge/version-2.5.0-2ea44f?style=for-the-badge)](https://github.com/baysiva/archon-releases/releases/tag/v2.5.0)
+[![Version](https://img.shields.io/badge/version-2.6.0-2ea44f?style=for-the-badge)](https://github.com/baysiva/archon-releases/releases/tag/v2.6.0)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 [![Kali Linux](https://img.shields.io/badge/Kali_Linux-test%C3%A9-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](#kali-linux-parrot-os-debian-ubuntu)
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-test%C3%A9-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](#arch-linux-blackarch-manjaro-endeavouros)
@@ -32,6 +32,7 @@
 **[SDK web](#sdk-web-javascript-et-typescript)**
 
 [Utilisation](#utilisation) •
+[Archives zip, rar, 7z](#archives-zip-rar-7z-et-autres) •
 [Ligne de commande](#ligne-de-commande-archon) •
 [Stockage S3](#stockage-s3-et-emplacements) •
 [OpenID Connect](#administrateurs-et-openid-connect) •
@@ -67,24 +68,31 @@ streaming en direct, et se décompresse jusque dans le navigateur.
 [*] Intégration jetons limités, envois en arrière-plan, webhooks, SDK web
 [*] CLI         login, store, restore, list, transfer, link, usage, profils
 [*] Lecteur     décompression dans le navigateur, composants web personnalisables
-[*] Bureau      application Windows · macOS · Linux, installateurs autonomes
+[*] Archives    extraction zip, rar, 7z, tar.gz, iso… · conversion en .archon
+[*] Bureau      Windows · macOS · Linux, apparence de la console web, clair et sombre
 ```
 
 ```text
-Outil         : ARCHON 2.5.0 (édition full)
+Outil         : ARCHON 2.6.0 (édition full)
 Binaires      : archon (ligne de commande), archon-desktop (application)
 Paquets       : archon (.deb) · archon-bin (pacman) · AppImage · .tar.gz
                 setup.exe · .zip · .dmg · image Docker · .whl · .pyz
 SDK           : @archon/sdk (.tgz) : navigateur, Node.js, Deno, Bun, TypeScript
 Architectures : x86_64 / amd64, arm64 / aarch64
-Testé sur     : Kali GNU/Linux Rolling 2026.3, Arch Linux, Debian 12/13, Ubuntu 22.04/24.04
+Testé sur     : Kali GNU/Linux Rolling, Arch Linux, Debian 13, Ubuntu 22.04/24.04
 Licence       : GPL-3.0
 ```
+
+<p align="center">
+  <img src="docs/bureau-sombre.png" alt="Application de bureau ARCHON, thème sombre" width="49%">
+  <img src="docs/bureau-clair.png" alt="Application de bureau ARCHON, thème clair" width="49%">
+  <br><sub>L'application de bureau (ici sous Linux) : mêmes couleurs, menu et cartes que la console web, thèmes sombre et clair.</sub>
+</p>
 
 ## Téléchargements
 
 Tous les fichiers sont sur la page
-**[Releases › v2.5.0](https://github.com/baysiva/archon-releases/releases/tag/v2.5.0)**,
+**[Releases › v2.6.0](https://github.com/baysiva/archon-releases/releases/tag/v2.6.0)**,
 en accès public : aucun compte GitHub n'est nécessaire. Les paquets, les
 installateurs et l'image Docker embarquent leur propre Python : rien d'autre à
 installer. Choisissez votre système :
@@ -102,18 +110,16 @@ installer. Choisissez votre système :
 | Applications web, mobiles et serveurs Node.js | SDK `.tgz` | [SDK web](#sdk-web-javascript-et-typescript) |
 
 Sommes de contrôle de tous les fichiers :
-[`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/SHA256SUMS.txt)
+[`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/SHA256SUMS.txt)
 (voir [Intégrité et sécurité](#intégrité-et-sécurité)).
 
 > [!TIP]
-> **Nouveau en 2.5.0.** Une ligne de commande propre à ARCHON (`archon store`,
-> `restore`, `list`, `transfer`, `link`, `usage`, profils), le stockage dans des
-> buckets **S3** (AWS, MinIO, Ceph, Cloudflare R2…), la connexion des
-> administrateurs par **OpenID Connect** (Keycloak, Entra ID, Google…) et
-> l'**intégration dans vos applications** : jetons limités, envois compressés
-> en arrière-plan, webhooks et SDK web personnalisable. Les commandes de la 2.4
-> (`push`, `pull`, `ls`…) restent acceptées. Voir
-> [Ligne de commande](#ligne-de-commande-archon).
+> **Nouveau en 2.6.0.** `archon extract` ouvre les archives des autres outils :
+> `.zip`, `.rar` (volumes compris), `.7z`, `.tar.gz`, `.iso`… avec mot de passe,
+> liste et test sans rien écrire, et `archon convert` les transforme en archive
+> ARCHON vérifiée. L'application de bureau prend l'**apparence de la console
+> web** (menu, cartes, boutons, thèmes clair et sombre) et s'ouvre en 0,3 s sous
+> Linux. Voir [Archives zip, rar, 7z](#archives-zip-rar-7z-et-autres).
 
 ---
 
@@ -121,10 +127,10 @@ Sommes de contrôle de tous les fichiers :
 
 | Format | Distributions | x86_64 | arm64 / aarch64 |
 | --- | --- | --- | --- |
-| `.deb` | Kali, Parrot, Debian, Ubuntu | [`archon_2.5.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_amd64.deb) · 24,7 Mo | [`archon_2.5.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_arm64.deb) · 21,2 Mo |
-| `pacman` | Arch, BlackArch, Manjaro, EndeavourOS | [`archon-bin-2.5.0-1-x86_64.pkg.tar.zst`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-bin-2.5.0-1-x86_64.pkg.tar.zst) · 33,1 Mo | [`PKGBUILD`](arch/PKGBUILD) (construction locale) |
-| AppImage | toutes | [`ARCHON-2.5.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-x86_64.AppImage) · 32,7 Mo | [`ARCHON-2.5.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-aarch64.AppImage) · 31,6 Mo |
-| `.tar.gz` | toutes, sans root | [`archon-2.5.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-x86_64.tar.gz) · 34,5 Mo | [`archon-2.5.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-arm64.tar.gz) · 33,5 Mo |
+| `.deb` | Kali, Parrot, Debian, Ubuntu | [`archon_2.6.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_2.6.0_amd64.deb) · 25,3 Mo | [`archon_2.6.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_2.6.0_arm64.deb) · 21,3 Mo |
+| `pacman` | Arch, BlackArch, Manjaro, EndeavourOS | [`archon-bin-2.6.0-1-x86_64.pkg.tar.zst`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-bin-2.6.0-1-x86_64.pkg.tar.zst) · 33,5 Mo | [`PKGBUILD`](arch/PKGBUILD) (construction locale) |
+| AppImage | toutes | [`ARCHON-2.6.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-x86_64.AppImage) · 33,1 Mo | [`ARCHON-2.6.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-aarch64.AppImage) · 32,0 Mo |
+| `.tar.gz` | toutes, sans root | [`archon-2.6.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-2.6.0-linux-x86_64.tar.gz) · 34,9 Mo | [`archon-2.6.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-2.6.0-linux-arm64.tar.gz) · 33,8 Mo |
 
 Tous les formats Linux installent les commandes `archon` (ligne de commande)
 et `archon-desktop` (application de bureau) et demandent glibc 2.35 ou plus
@@ -133,28 +139,32 @@ récente.
 ### Kali Linux, Parrot OS, Debian, Ubuntu
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_amd64.deb
-sudo apt install ./archon_2.5.0_amd64.deb
-archon --version                     # ARCHON 2.5.0 (full edition, archon-engine)
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_2.6.0_amd64.deb
+sudo apt install ./archon_2.6.0_amd64.deb
+archon --version                     # ARCHON 2.6.0 (full edition, archon-engine)
 archon-desktop                       # application de bureau
 ```
 
 Sur arm64, remplacer `amd64` par `arm64`. Le paquet installe le programme dans
 `/opt/archon`, les commandes dans `/usr/bin`, une entrée dans le menu des
-applications et le type MIME `.archon`. Le `./` devant le nom du fichier est
+applications et le type MIME `.archon`. `apt` installe aussi libarchive,
+recommandée pour extraire les `.rar`, `.iso`… ; `sudo apt install 7zip unrar`
+ajoute les RAR et 7z chiffrées. Le `./` devant le nom du fichier est
 nécessaire : sans lui, `apt` cherche un paquet dans les dépôts.
 
 ### Arch Linux, BlackArch, Manjaro, EndeavourOS
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-bin-2.5.0-1-x86_64.pkg.tar.zst
-sudo pacman -U ./archon-bin-2.5.0-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-bin-2.6.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./archon-bin-2.6.0-1-x86_64.pkg.tar.zst
 archon --version
 ```
 
 Le paquet `archon-bin` installe le programme dans `/opt/archon`, les commandes
 dans `/usr/bin`, l'entrée de menu, les icônes et le type MIME `.archon` ;
 pacman ajoute les dépendances (`libx11`, `libxft`, `libxss`, `fontconfig`).
+Pour `archon extract` : `sudo pacman -S --needed libarchive 7zip unrar`
+(dépendances optionnelles : RAR, ISO, archives chiffrées).
 Le paquet n'est pas signé : le télécharger d'abord comme ci-dessus, car
 `pacman -U <URL>` exige une signature `.sig`.
 Pour le construire soi-même, par exemple sur aarch64, avec le
@@ -173,26 +183,26 @@ Fedora, openSUSE et toute distribution avec glibc 2.35+ : un seul fichier,
 sans installation.
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-x86_64.AppImage
-chmod +x ARCHON-2.5.0-x86_64.AppImage
-./ARCHON-2.5.0-x86_64.AppImage                       # application de bureau
-./ARCHON-2.5.0-x86_64.AppImage --cli --version       # ligne de commande
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-x86_64.AppImage
+chmod +x ARCHON-2.6.0-x86_64.AppImage
+./ARCHON-2.6.0-x86_64.AppImage                       # application de bureau
+./ARCHON-2.6.0-x86_64.AppImage --cli --version       # ligne de commande
 ```
 
-Sur arm64, prendre `ARCHON-2.5.0-aarch64.AppImage`. Sans FUSE (conteneur,
+Sur arm64, prendre `ARCHON-2.6.0-aarch64.AppImage`. Sans FUSE (conteneur,
 système minimal) : préfixer par `APPIMAGE_EXTRACT_AND_RUN=1`.
 
 ### Sans droits root (.tar.gz)
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-x86_64.tar.gz
-tar -xzf archon-2.5.0-linux-x86_64.tar.gz
-./archon-2.5.0-linux-x86_64/install.sh              # dans ~/.local ; --prefix DIR pour changer
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-2.6.0-linux-x86_64.tar.gz
+tar -xzf archon-2.6.0-linux-x86_64.tar.gz
+./archon-2.6.0-linux-x86_64/install.sh              # dans ~/.local ; --prefix DIR pour changer
 archon --version
 ```
 
 Ajouter `~/.local/bin` au `PATH` si la commande `archon` n'est pas trouvée.
-Installation pour tout le système : `sudo ./archon-2.5.0-linux-x86_64/install.sh --prefix /usr/local`.
+Installation pour tout le système : `sudo ./archon-2.6.0-linux-x86_64/install.sh --prefix /usr/local`.
 
 ---
 
@@ -200,13 +210,13 @@ Installation pour tout le système : `sudo ./archon-2.5.0-linux-x86_64/install.s
 
 | Fichier | Usage | Taille |
 | --- | --- | ---: |
-| [`ARCHON-2.5.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64-setup.exe) | Installateur, Windows 10 et 11 x64 | 13,5 Mo |
-| [`ARCHON-2.5.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64.zip) | Version portable, sans installation | 17,3 Mo |
+| [`ARCHON-2.6.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-windows-x64-setup.exe) | Installateur, Windows 10 et 11 x64 | 13,7 Mo |
+| [`ARCHON-2.6.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-windows-x64.zip) | Version portable, sans installation | 17,6 Mo |
 
 Télécharger l'installateur et le lancer, ou depuis PowerShell :
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64-setup.exe -OutFile ARCHON-setup.exe
+Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-windows-x64-setup.exe -OutFile ARCHON-setup.exe
 Get-FileHash .\ARCHON-setup.exe -Algorithm SHA256      # comparer avec SHA256SUMS.txt
 .\ARCHON-setup.exe
 ```
@@ -220,10 +230,10 @@ signé : dans SmartScreen, choisir « Informations complémentaires » puis
 Version portable :
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64.zip -OutFile ARCHON.zip
+Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-windows-x64.zip -OutFile ARCHON.zip
 Expand-Archive ARCHON.zip -DestinationPath .
-.\ARCHON-2.5.0\archon.exe --version                     # ligne de commande
-.\ARCHON-2.5.0\archon-desktop.exe                       # application de bureau
+.\ARCHON-2.6.0\archon.exe --version                     # ligne de commande
+.\ARCHON-2.6.0\archon-desktop.exe                       # application de bureau
 ```
 
 ---
@@ -232,15 +242,15 @@ Expand-Archive ARCHON.zip -DestinationPath .
 
 | Fichier | Mac | Taille |
 | --- | --- | ---: |
-| [`ARCHON-2.5.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-arm64.dmg) | Apple Silicon (M1 à M4), macOS 11+ | 17,9 Mo |
-| [`ARCHON-2.5.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-x86_64.dmg) | Intel, macOS 10.15+ | 18,0 Mo |
+| [`ARCHON-2.6.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-macos-arm64.dmg) | Apple Silicon (M1 à M4), macOS 11+ | 18,1 Mo |
+| [`ARCHON-2.6.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-macos-x86_64.dmg) | Intel, macOS 10.15+ | 18,1 Mo |
 
 Ouvrir le `.dmg` et glisser ARCHON dans Applications, ou depuis le Terminal
 (remplacer `arm64` par `x86_64` sur un Mac Intel) :
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-arm64.dmg
-hdiutil attach -nobrowse -mountpoint /tmp/archon-dmg ARCHON-2.5.0-macos-arm64.dmg
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/ARCHON-2.6.0-macos-arm64.dmg
+hdiutil attach -nobrowse -mountpoint /tmp/archon-dmg ARCHON-2.6.0-macos-arm64.dmg
 cp -R /tmp/archon-dmg/ARCHON.app /Applications/
 hdiutil detach /tmp/archon-dmg
 /Applications/ARCHON.app/Contents/MacOS/archon --version
@@ -267,14 +277,14 @@ xattr -dr com.apple.quarantine /Applications/ARCHON.app
 
 | Fichier | Image | Taille |
 | --- | --- | ---: |
-| [`archon-2.5.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-docker-full-amd64.tar.gz) | `archon:2.5.0-full`, amd64, HTTPS | 44,5 Mo |
+| [`archon-2.6.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-2.6.0-docker-full-amd64.tar.gz) | `archon:2.6.0-full`, amd64, HTTPS | 44,7 Mo |
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-docker-full-amd64.tar.gz
-docker load -i archon-2.5.0-docker-full-amd64.tar.gz               # image archon:2.5.0-full
-docker run -d --name archon -p 8443:8443 -v archon-data:/data archon:2.5.0-full
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-2.6.0-docker-full-amd64.tar.gz
+docker load -i archon-2.6.0-docker-full-amd64.tar.gz               # image archon:2.6.0-full
+docker run -d --name archon -p 8443:8443 -v archon-data:/data archon:2.6.0-full
 docker exec archon cat /data/.archon-tls/ca.pem > archon-ca.pem
-curl --cacert archon-ca.pem https://localhost:8443/v1/health        # {"status": "ok", "version": "2.5.0"}
+curl --cacert archon-ca.pem https://localhost:8443/v1/health        # {"status": "ok", "version": "2.6.0"}
 ```
 
 L'image sert l'API et l'interface web en **HTTPS sur 8443**, avec une autorité
@@ -285,7 +295,7 @@ d'API :
 
 ```sh
 docker rm -f archon
-docker run -d --name archon -p 8443:8443 -v archon-data:/data -e ARCHON_AUTH=api-keys archon:2.5.0-full
+docker run -d --name archon -p 8443:8443 -v archon-data:/data -e ARCHON_AUTH=api-keys archon:2.6.0-full
 docker exec archon archon service add-key alice                     # affiche la clé une seule fois
 ```
 
@@ -300,7 +310,7 @@ Les options du service passent par des variables `ARCHON_*`, par exemple
 `-e ARCHON_AUTH=oidc -e ARCHON_OIDC_ISSUER=… -e ARCHON_OIDC_CLIENT_ID=archon`
 (voir [OpenID Connect](#administrateurs-et-openid-connect)).
 La ligne de commande est aussi disponible dans l'image :
-`docker run -i --rm archon:2.5.0-full compress - -o - < fichier > fichier.archon`.
+`docker run -i --rm archon:2.6.0-full compress - -o - < fichier > fichier.archon`.
 
 ---
 
@@ -312,8 +322,8 @@ l'édition **full** ; les éditions plus légères sont listées dans
 
 | Fichier | Usage | Taille |
 | --- | --- | ---: |
-| [`archon_engine-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl) | Paquet pip | 0,4 Mo |
-| [`archon-full-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz) | Application en un seul fichier | 0,5 Mo |
+| [`archon_engine-2.6.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_engine-2.6.0-py3-none-any.whl) | Paquet pip | 0,5 Mo |
+| [`archon-full-2.6.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-full-2.6.0.pyz) | Application en un seul fichier | 0,5 Mo |
 
 ### Wheel dans un venv
 
@@ -325,7 +335,7 @@ Linux et macOS :
 ```sh
 sudo apt install python3-venv          # Kali, Debian, Ubuntu uniquement
 python3 -m venv ~/.venvs/archon
-~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl
+~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_engine-2.6.0-py3-none-any.whl
 ~/.venvs/archon/bin/archon --version
 ```
 
@@ -333,7 +343,7 @@ Windows (PowerShell) :
 
 ```powershell
 py -m venv $HOME\venvs\archon
-& $HOME\venvs\archon\Scripts\pip.exe install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl
+& $HOME\venvs\archon\Scripts\pip.exe install https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_engine-2.6.0-py3-none-any.whl
 & $HOME\venvs\archon\Scripts\archon.exe --version
 ```
 
@@ -344,8 +354,8 @@ pip installe aussi Click et, avant Python 3.14, `backports.zstd`.
 Une seule application, Click inclus :
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz
-python3 archon-full-2.5.0.pyz --version
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-full-2.6.0.pyz
+python3 archon-full-2.6.0.pyz --version
 ```
 
 Le `.pyz` n'embarque aucun module compilé : sous Python 3.14 il utilise le zstd
@@ -362,10 +372,10 @@ dépendance.
 
 | Fichier | Usage | Taille |
 | --- | --- | ---: |
-| [`archon-sdk-2.5.0.tgz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-sdk-2.5.0.tgz) | Paquet npm `@archon/sdk` | 59 ko |
+| [`archon-sdk-2.6.0.tgz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-sdk-2.6.0.tgz) | Paquet npm `@archon/sdk` | 59 ko |
 
 ```sh
-npm install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-sdk-2.5.0.tgz
+npm install https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-sdk-2.6.0.tgz
 ```
 
 Le paquet sert côté navigateur (React, Vue, Angular, Svelte, HTML simple) et
@@ -447,6 +457,93 @@ Les commandes client visent le profil courant (voir ci-dessous), sinon
 `--url` avec `--api-key` et `--ca-file ./donnees/.archon-tls/ca.pem`
 (variables `ARCHON_URL`, `ARCHON_API_KEY`, `ARCHON_CA_FILE`).
 
+## Archives zip, rar, 7z et autres
+
+`archon extract` ouvre les archives créées par les autres outils et
+`archon convert` les transforme en archive ARCHON vérifiée. Le format est
+reconnu par le contenu du fichier, pas par son extension. L'application de
+bureau fait de même : déposer un `.zip`, `.rar` ou `.7z` choisit l'action
+*Extraire*, et le mot de passe est demandé dans une fenêtre.
+
+```console
+┌──(kali㉿kali)-[~]
+└─$ archon extract rapport.zip
+Extracted: /home/kali/rapport (11 file(s), 260.2 KiB; ZIP via python)
+
+┌──(kali㉿kali)-[~]
+└─$ archon extract sauvegarde.part2.rar -o restaure
+Extracted: restaure/sauvegarde (2 file(s), 5.2 KiB; RAR via libarchive 3.8.11)
+
+┌──(kali㉿kali)-[~]
+└─$ archon extract -l projet.7z
+projet.7z: 7z (python)
+        Size  Modified          Name
+              2023-11-14 23:13  bin/
+              2023-11-14 23:13  data/
+              2023-11-14 23:13  docs/
+              2023-11-14 23:13  emptydir/
+           0  2023-11-14 23:13  docs/empty.txt
+       3,300  2023-11-14 23:13  bin/prog
+       2,048  2023-11-14 23:13  data/numbers.bin
+         460  2023-11-14 23:13  docs/readme.txt
+              2023-11-14 23:13  link (symbolic link)
+4 file(s), 5,808 bytes (5.7 KiB)
+
+┌──(kali㉿kali)-[~]
+└─$ archon extract -t rapport.zip sauvegarde.part1.rar projet.7z
+OK: rapport.zip (ZIP, 11 file(s), 260.2 KiB; python)
+OK: sauvegarde.part1.rar (RAR, 2 file(s), 5.2 KiB; libarchive 3.8.11)
+OK: projet.7z (7z, 4 file(s), 5.7 KiB; python)
+
+┌──(kali㉿kali)-[~]
+└─$ archon convert rapport.zip -m boost
+Extracted 11 file(s), 260.2 KiB (ZIP via python); compressing...
+Compressed directory: /home/kali/rapport.tar.archon
+Decompression returns a TAR file; members are never extracted automatically.
+Converted: rapport.zip (99.8 KiB) -> /home/kali/rapport.tar.archon (79.5 KiB, 79.7% of the original archive)
+
+┌──(kali㉿kali)-[~]
+└─$ archon extract --backends
+python             zip, tar, gz, bz2, xz, lzma, zst, 7z (LZMA, LZMA2, Deflate, BZip2)
+libarchive 3.8.11  rar, rar5, 7z, zip (AES), cab, iso, xar, cpio, ar, lha, Z, lz4...
+```
+
+| Commande | Effet |
+| --- | --- |
+| `archon extract ARCHIVE… [-o DOSSIER]` | Extrait chaque archive ; plusieurs éléments vont dans un dossier à son nom (`photos.zip` → `photos/`) |
+| `archon extract -l ARCHIVE` | Liste le contenu sans rien écrire (`*` = chiffré) |
+| `archon extract -t ARCHIVE…` | Lit et vérifie tout sans rien écrire ; code de sortie 1 si une archive échoue |
+| `archon extract -p MOT_DE_PASSE` | Archives chiffrées ; ou `ARCHON_ARCHIVE_PASSWORD`, sinon demandé sans écho sur un terminal |
+| `archon extract --json` / `--overwrite` | Un rapport JSON par archive / remplace un fichier du même nom |
+| `archon extract --backends` | Ce que cette installation sait ouvrir |
+| `archon convert ARCHIVE [-m boost]` | Réempaquette en `.tar.archon` vérifié ; l'archive d'origine reste |
+
+- **Formats** : zip (ZipCrypto et AES), RAR 4 et 5, 7z, tar, `.tar.gz`, `.tar.bz2`,
+  `.tar.xz`, `.tar.zst`, `.gz`, `.bz2`, `.xz`, `.zst` seuls, ISO, CAB, xar, cpio,
+  ar, lha…
+- **Volumes** : `film.part1.rar`…, `film.rar` + `film.r00`…, `sauvegarde.7z.001`,
+  `archive.zip.001` ; donner n'importe quel volume du jeu. Un volume manquant
+  est une erreur, jamais un fichier tronqué.
+- **Moteurs**, essayés dans cet ordre : Python seul (zip, tar, gz, bz2, xz, zst,
+  7z LZMA/LZMA2, sans rien installer) ; **libarchive** (RAR, 7z PPMd, zip AES,
+  ISO, CAB… : fournie par macOS et Windows 10+, installée avec le `.deb`) ;
+  puis 7-Zip ou unrar pour les RAR et 7z **chiffrées**. Quand rien ne sait
+  ouvrir une archive, le message dit quoi installer.
+
+| Système | Pour tout ouvrir |
+| --- | --- |
+| Kali, Parrot, Debian, Ubuntu | `sudo apt install 7zip unrar` (libarchive vient avec le `.deb`) |
+| Arch, BlackArch, Manjaro | `sudo pacman -S --needed libarchive 7zip unrar` |
+| macOS | `brew install sevenzip` (libarchive est fournie par le système) |
+| Windows | `winget install 7zip.7zip` (libarchive est fournie par Windows 10+) |
+
+`unrar` est dans la section *non-free* de Debian et *multiverse* d'Ubuntu
+(déjà activées sur Kali).
+
+Les images Docker restent légères, sans libarchive : elles extraient zip, tar,
+gz, bz2, xz, zst et 7z LZMA/LZMA2. Pour un RAR, utiliser `archon extract` sur
+la machine.
+
 ## Ligne de commande ARCHON
 
 Un service ARCHON est un coffre d'archives vérifiables. On s'y connecte une
@@ -497,13 +594,13 @@ job_tojutEXOMgb7yEBe   journal.log   done     100%       3.9 MiB   2.9 MiB   jus
 ┌──(kali㉿kali)-[~]
 └─$ archon version
 Client:
- Version:     2.5.0
+ Version:     2.6.0
  Edition:     full (archon-engine)
  Python:      3.11.18
  OS/Arch:     linux/x86_64
 
 Server: https://localhost:8443 (profile labo)
- Version:     2.5.0
+ Version:     2.6.0
  Protocol:    archon-v2
  Edition:     full
 ```
@@ -715,10 +812,12 @@ Commands:
   compare     Compare seeded data and optional FILES against stdlib...
   completion  Print the shell completion script.
   compress    Compress a file, directory (restores as TAR) or - (stdin).
+  convert     Re-pack zip, rar, 7z, tar.gz...
   decompress  Decompress an archive (or - for stdin) to a file or stdout.
   delete      Delete stored files; prints each deleted name.
   desktop     Open the desktop application, optionally with PATHS queued.
   edition     Show the installed edition and the features it includes.
+  extract     Extract archives made by other tools: zip, rar, 7z, tar...
   index       Fully verify an archive and atomically build an optional...
   inspect     Validate and inspect a container, or describe a stored file...
   jobs        Background uploads: the service compresses them after...
@@ -748,6 +847,8 @@ Commands:
 | --- | --- |
 | `compress` | Compresse un fichier, un dossier (restitué en TAR) ou `-` (stdin) |
 | `decompress` | Vérifie et décompresse une archive vers un fichier ou stdout |
+| `extract` | Extrait les archives d'autres outils : zip, rar, 7z, tar.gz, iso… (`-l`, `-t`, `-p`, `--json`) |
+| `convert` | Réempaquette une archive zip, rar, 7z… en `.tar.archon` vérifié |
 | `verify` | Contrôle complet d'archives locales ou stockées (`:NOM`) ; `-q` : code de sortie seul |
 | `inspect` | Valide une archive et affiche ses blocs et ses tailles (`:NOM` : fichier stocké) |
 | `stream` | Écrit une plage décompressée (`--start`, `--end`) sur stdout |
@@ -776,7 +877,7 @@ Commands:
 | --- | --- |
 | `benchmark` | Mesure et vérifie un aller-retour complet sur un fichier |
 | `compare` | Compare ARCHON aux codecs de la bibliothèque standard |
-| `desktop` | Ouvre l'application de bureau (`--self-test` : contrôle sans fenêtre) |
+| `desktop` | Ouvre l'application de bureau, avec des fichiers en attente (`--self-test` : contrôle) |
 | `edition` | Affiche l'édition installée et ses fonctions |
 | `completion` | Script de complétion `bash`, `zsh` ou `fish` : `source <(archon completion bash)` |
 
@@ -813,10 +914,10 @@ Docker contiennent l'édition **full**.
 
 | Édition | Contenu | Wheel | Application `.pyz` |
 | --- | --- | --- | --- |
-| **core** | Compression et décompression : bibliothèque, CLI, lecteur local | [`archon_core-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_core-2.5.0-py3-none-any.whl) | [`archon-core-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-core-2.5.0.pyz) |
-| **transfer** | + service HTTP(S), client, comptes, OpenID Connect, quotas, liens signés, stockage S3, jetons, webhooks, SDK web, interface web | [`archon_transfer-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_transfer-2.5.0-py3-none-any.whl) | [`archon-transfer-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-transfer-2.5.0.pyz) |
-| **live** | + streaming en direct : canaux, spectateurs tardifs, reprise, enregistrement | [`archon_live-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_live-2.5.0-py3-none-any.whl) | [`archon-live-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-live-2.5.0.pyz) |
-| **full** | + application de bureau, outils comparatifs, image Docker HTTPS | [`archon_engine-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl) | [`archon-full-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz) |
+| **core** | Compression et décompression : bibliothèque, CLI, lecteur local | [`archon_core-2.6.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_core-2.6.0-py3-none-any.whl) | [`archon-core-2.6.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-core-2.6.0.pyz) |
+| **transfer** | + service HTTP(S), client, comptes, OpenID Connect, quotas, liens signés, stockage S3, jetons, webhooks, SDK web, interface web | [`archon_transfer-2.6.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_transfer-2.6.0-py3-none-any.whl) | [`archon-transfer-2.6.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-transfer-2.6.0.pyz) |
+| **live** | + streaming en direct : canaux, spectateurs tardifs, reprise, enregistrement | [`archon_live-2.6.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_live-2.6.0-py3-none-any.whl) | [`archon-live-2.6.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-live-2.6.0.pyz) |
+| **full** | + application de bureau, outils comparatifs, image Docker HTTPS | [`archon_engine-2.6.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon_engine-2.6.0-py3-none-any.whl) | [`archon-full-2.6.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.6.0/archon-full-2.6.0.pyz) |
 
 `archon edition` indique l'édition installée et ses fonctions.
 
@@ -858,16 +959,20 @@ Toutes les restitutions ont été vérifiées octet par octet (SHA-256).
   et `--max-processing-seconds` bornent la décompression (protection contre
   les bombes de décompression).
 - Un dossier est restitué sous forme de TAR, jamais extrait automatiquement.
+- `archon extract` écrit dans un dossier temporaire puis publie le résultat
+  d'un coup : noms en `..` et liens qui sortent de la destination refusés,
+  fichiers spéciaux ignorés, bits setuid retirés, aucun écrasement sans
+  `--overwrite` (un nom pris devient `nom (1)`).
 - Les builds ne sont pas encore signés : vérifiez les sommes de contrôle.
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/SHA256SUMS.txt
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.6.0/SHA256SUMS.txt
 sha256sum -c --ignore-missing SHA256SUMS.txt                  # Linux
-shasum -a 256 ARCHON-2.5.0-macos-arm64.dmg                    # macOS : comparer avec SHA256SUMS.txt
+shasum -a 256 ARCHON-2.6.0-macos-arm64.dmg                    # macOS : comparer avec SHA256SUMS.txt
 ```
 
 ```powershell
-Get-FileHash .\ARCHON-2.5.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
+Get-FileHash .\ARCHON-2.6.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
 ```
 
 ## Configuration requise
@@ -889,14 +994,14 @@ Get-FileHash .\ARCHON-2.5.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
 | `.deb` (Kali, Debian, Ubuntu) | `sudo apt remove archon` |
 | `pacman` (Arch et dérivées) | `sudo pacman -R archon-bin` |
 | AppImage | supprimer le fichier `.AppImage` |
-| `.tar.gz` | `./archon-2.5.0-linux-x86_64/install.sh --uninstall` |
+| `.tar.gz` | `./archon-2.6.0-linux-x86_64/install.sh --uninstall` |
 | Windows (installateur) | Paramètres › Applications › ARCHON › Désinstaller |
-| Windows (portable) | supprimer le dossier `ARCHON-2.5.0` |
+| Windows (portable) | supprimer le dossier `ARCHON-2.6.0` |
 | macOS | `rm -rf /Applications/ARCHON.app` et, si créé, `sudo rm /usr/local/bin/archon` |
 | Docker | `docker rm -f archon && docker volume rm archon-data` (supprime aussi les données) |
 | Python | `rm -rf ~/.venvs/archon` |
 | SDK web | `npm uninstall @archon/sdk` |
-| Profils de la CLI (URL et clés d'API) | `archon profile remove NOM`, ou supprimer `~/.config/archon` (Linux), `~/Library/Application Support/archon` (macOS), `%APPDATA%\archon` (Windows) |
+| Profils de la CLI et réglages du bureau | `archon profile remove NOM`, ou supprimer `~/.config/archon` (Linux), `~/Library/Application Support/archon` (macOS), `%APPDATA%\archon` (Windows) |
 
 ## Signaler un problème
 

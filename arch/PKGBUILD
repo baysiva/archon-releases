@@ -6,21 +6,25 @@
 #   sudo pacman -R archon-bin
 
 pkgname=archon-bin
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
-pkgdesc="Compression sans perte par blocs (zstd/lzma) : CLI, application de bureau, service web et diffusion en direct"
+pkgdesc="Compression sans perte par blocs (zstd/lzma) et extraction zip/rar/7z : CLI, application de bureau, service web et diffusion en direct"
 arch=('x86_64' 'aarch64')
 url="https://github.com/baysiva/archon-releases"
 license=('GPL-3.0-only')
 depends=('glibc' 'libx11' 'libxft' 'libxss' 'fontconfig' 'hicolor-icon-theme')
+optdepends=('libarchive: archon extract pour rar, 7z PPMd, zip AES, iso, cab...'
+            '7zip: archives 7z et rar chiffrées'
+            'unrar: archives rar chiffrées'
+            'xdg-utils: ouvrir les fichiers et dossiers depuis l'\''application de bureau')
 provides=('archon')
 conflicts=('archon')
 options=('!strip' '!debug')
 _base="https://github.com/baysiva/archon-releases/releases/download/v${pkgver}"
 source_x86_64=("${_base}/archon-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${_base}/archon-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('666e92e35f986ddab0b37a38596ca039ba57deb22559eaef855f59caa009d112')
-sha256sums_aarch64=('e7faff9cb3e4afbe230d3218dccf49293879c763cf28b53d7407ac95efab91b0')
+sha256sums_x86_64=('d01b2e6782e92aab2ee8c4325a323344ecd0d2071749aeae73dba2f055bc7b1f')
+sha256sums_aarch64=('95c7fbd4393abfedacfdd9e45f94cf8138c61fc99a9e1bf34520ec1932ac3d6b')
 
 package() {
   cd "${srcdir}"/archon-${pkgver}-linux-*/
