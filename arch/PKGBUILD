@@ -6,7 +6,7 @@
 #   sudo pacman -R archon-bin
 
 pkgname=archon-bin
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="Compression sans perte par blocs (zstd/lzma) : CLI, application de bureau, service web et diffusion en direct"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 _base="https://github.com/baysiva/archon-releases/releases/download/v${pkgver}"
 source_x86_64=("${_base}/archon-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${_base}/archon-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('dca02eedf2205ff79359fdd7a6f1bdf2081412b3d5245c6a6019ab49653cf702')
-sha256sums_aarch64=('a43872f941aac07de9ad459b3e11bad5534b82a3a5b41e2e49dc4aeb24e1b388')
+sha256sums_x86_64=('666e92e35f986ddab0b37a38596ca039ba57deb22559eaef855f59caa009d112')
+sha256sums_aarch64=('e7faff9cb3e4afbe230d3218dccf49293879c763cf28b53d7407ac95efab91b0')
 
 package() {
   cd "${srcdir}"/archon-${pkgver}-linux-*/
