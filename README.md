@@ -7,12 +7,12 @@
 ██╔══██║██╔══██╗██║     ██╔══██║██║   ██║██║╚██╗██║
 ██║  ██║██║  ██║╚██████╗██║  ██║╚██████╔╝██║ ╚████║
 ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
-   lossless block compression · transfer · live  v2.4.0
+   lossless block compression · transfer · live  v2.5.0
 ```
 
 ### Compression sans perte par blocs vérifiés · Transfert HTTPS · Streaming en direct
 
-[![Version](https://img.shields.io/badge/version-2.4.0-2ea44f?style=for-the-badge)](https://github.com/baysiva/archon-releases/releases/tag/v2.4.0)
+[![Version](https://img.shields.io/badge/version-2.5.0-2ea44f?style=for-the-badge)](https://github.com/baysiva/archon-releases/releases/tag/v2.5.0)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 [![Kali Linux](https://img.shields.io/badge/Kali_Linux-test%C3%A9-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](#kali-linux-parrot-os-debian-ubuntu)
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-test%C3%A9-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](#arch-linux-blackarch-manjaro-endeavouros)
@@ -28,10 +28,14 @@
 **[Windows](#windows)** •
 **[macOS](#macos)** •
 **[Docker](#docker)** •
-**[Python](#python)**
+**[Python](#python)** •
+**[SDK web](#sdk-web-javascript-et-typescript)**
 
 [Utilisation](#utilisation) •
-[CLI façon Docker](#ligne-de-commande-façon-docker) •
+[Ligne de commande](#ligne-de-commande-archon) •
+[Stockage S3](#stockage-s3-et-emplacements) •
+[OpenID Connect](#administrateurs-et-openid-connect) •
+[Applications et SDK](#applications-web-et-mobiles-sdk) •
 [Commandes](#commandes) •
 [Modes](#modes-de-compression) •
 [Éditions](#éditions) •
@@ -58,16 +62,20 @@ streaming en direct, et se décompresse jusque dans le navigateur.
 [*] Accès       lecture partielle indexée, recherche dans une vidéo par HTTP Range
 [*] Direct      publish / watch, spectateurs tardifs, reprise après coupure
 [*] Service     API REST v1, HTTPS intégré, comptes, quotas, liens signés
-[*] CLI         façon Docker : login, push, pull, ls, cp, share, df, ps, contextes
-[*] Lecteur     décompression dans le navigateur (JavaScript, Service Worker)
+[*] Stockage    dossiers, NAS, buckets S3 (AWS, MinIO, Ceph, R2…), règles, migration
+[*] Comptes     clés d'API ou OpenID Connect (Keycloak, Entra ID…), administrateurs
+[*] Intégration jetons limités, envois en arrière-plan, webhooks, SDK web
+[*] CLI         login, store, restore, list, transfer, link, usage, profils
+[*] Lecteur     décompression dans le navigateur, composants web personnalisables
 [*] Bureau      application Windows · macOS · Linux, installateurs autonomes
 ```
 
 ```text
-Outil         : ARCHON 2.4.0 (édition full)
+Outil         : ARCHON 2.5.0 (édition full)
 Binaires      : archon (ligne de commande), archon-desktop (application)
 Paquets       : archon (.deb) · archon-bin (pacman) · AppImage · .tar.gz
                 setup.exe · .zip · .dmg · image Docker · .whl · .pyz
+SDK           : @archon/sdk (.tgz) : navigateur, Node.js, Deno, Bun, TypeScript
 Architectures : x86_64 / amd64, arm64 / aarch64
 Testé sur     : Kali GNU/Linux Rolling 2026.3, Arch Linux, Debian 12/13, Ubuntu 22.04/24.04
 Licence       : GPL-3.0
@@ -76,7 +84,7 @@ Licence       : GPL-3.0
 ## Téléchargements
 
 Tous les fichiers sont sur la page
-**[Releases › v2.4.0](https://github.com/baysiva/archon-releases/releases/tag/v2.4.0)**,
+**[Releases › v2.5.0](https://github.com/baysiva/archon-releases/releases/tag/v2.5.0)**,
 en accès public : aucun compte GitHub n'est nécessaire. Les paquets, les
 installateurs et l'image Docker embarquent leur propre Python : rien d'autre à
 installer. Choisissez votre système :
@@ -91,16 +99,21 @@ installer. Choisissez votre système :
 | macOS (Apple Silicon, Intel) | `.dmg` | [macOS](#macos) |
 | Serveur HTTPS | image Docker | [Docker](#docker) |
 | Toute plateforme avec Python 3.11+ | `.whl`, `.pyz` | [Python](#python) |
+| Applications web, mobiles et serveurs Node.js | SDK `.tgz` | [SDK web](#sdk-web-javascript-et-typescript) |
 
 Sommes de contrôle de tous les fichiers :
-[`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/SHA256SUMS.txt)
+[`SHA256SUMS.txt`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/SHA256SUMS.txt)
 (voir [Intégrité et sécurité](#intégrité-et-sécurité)).
 
 > [!TIP]
-> **Nouveau en 2.4.0 : une ligne de commande façon Docker.** `archon login`
-> enregistre un service une fois pour toutes, puis `archon push`, `pull`, `ls`,
-> `rm`, `cp`, `share`, `df`, `info`, `version` et `ps` s'utilisent comme
-> leurs équivalents Docker. Voir [CLI façon Docker](#ligne-de-commande-façon-docker).
+> **Nouveau en 2.5.0.** Une ligne de commande propre à ARCHON (`archon store`,
+> `restore`, `list`, `transfer`, `link`, `usage`, profils), le stockage dans des
+> buckets **S3** (AWS, MinIO, Ceph, Cloudflare R2…), la connexion des
+> administrateurs par **OpenID Connect** (Keycloak, Entra ID, Google…) et
+> l'**intégration dans vos applications** : jetons limités, envois compressés
+> en arrière-plan, webhooks et SDK web personnalisable. Les commandes de la 2.4
+> (`push`, `pull`, `ls`…) restent acceptées. Voir
+> [Ligne de commande](#ligne-de-commande-archon).
 
 ---
 
@@ -108,10 +121,10 @@ Sommes de contrôle de tous les fichiers :
 
 | Format | Distributions | x86_64 | arm64 / aarch64 |
 | --- | --- | --- | --- |
-| `.deb` | Kali, Parrot, Debian, Ubuntu | [`archon_2.4.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_2.4.0_amd64.deb) · 21,6 Mo | [`archon_2.4.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_2.4.0_arm64.deb) · 20,3 Mo |
-| `pacman` | Arch, BlackArch, Manjaro, EndeavourOS | [`archon-bin-2.4.0-1-x86_64.pkg.tar.zst`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-bin-2.4.0-1-x86_64.pkg.tar.zst) · 31,7 Mo | [`PKGBUILD`](arch/PKGBUILD) (construction locale) |
-| AppImage | toutes | [`ARCHON-2.4.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-x86_64.AppImage) · 31,4 Mo | [`ARCHON-2.4.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-aarch64.AppImage) · 30,4 Mo |
-| `.tar.gz` | toutes, sans root | [`archon-2.4.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-linux-x86_64.tar.gz) · 33,2 Mo | [`archon-2.4.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-linux-arm64.tar.gz) · 32,2 Mo |
+| `.deb` | Kali, Parrot, Debian, Ubuntu | [`archon_2.5.0_amd64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_amd64.deb) · 24,7 Mo | [`archon_2.5.0_arm64.deb`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_arm64.deb) · 21,2 Mo |
+| `pacman` | Arch, BlackArch, Manjaro, EndeavourOS | [`archon-bin-2.5.0-1-x86_64.pkg.tar.zst`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-bin-2.5.0-1-x86_64.pkg.tar.zst) · 33,1 Mo | [`PKGBUILD`](arch/PKGBUILD) (construction locale) |
+| AppImage | toutes | [`ARCHON-2.5.0-x86_64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-x86_64.AppImage) · 32,7 Mo | [`ARCHON-2.5.0-aarch64.AppImage`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-aarch64.AppImage) · 31,6 Mo |
+| `.tar.gz` | toutes, sans root | [`archon-2.5.0-linux-x86_64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-x86_64.tar.gz) · 34,5 Mo | [`archon-2.5.0-linux-arm64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-arm64.tar.gz) · 33,5 Mo |
 
 Tous les formats Linux installent les commandes `archon` (ligne de commande)
 et `archon-desktop` (application de bureau) et demandent glibc 2.35 ou plus
@@ -120,9 +133,9 @@ récente.
 ### Kali Linux, Parrot OS, Debian, Ubuntu
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_2.4.0_amd64.deb
-sudo apt install ./archon_2.4.0_amd64.deb
-archon --version                     # ARCHON 2.4.0 (full edition, archon-engine)
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_2.5.0_amd64.deb
+sudo apt install ./archon_2.5.0_amd64.deb
+archon --version                     # ARCHON 2.5.0 (full edition, archon-engine)
 archon-desktop                       # application de bureau
 ```
 
@@ -134,8 +147,8 @@ nécessaire : sans lui, `apt` cherche un paquet dans les dépôts.
 ### Arch Linux, BlackArch, Manjaro, EndeavourOS
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-bin-2.4.0-1-x86_64.pkg.tar.zst
-sudo pacman -U ./archon-bin-2.4.0-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-bin-2.5.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./archon-bin-2.5.0-1-x86_64.pkg.tar.zst
 archon --version
 ```
 
@@ -160,26 +173,26 @@ Fedora, openSUSE et toute distribution avec glibc 2.35+ : un seul fichier,
 sans installation.
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-x86_64.AppImage
-chmod +x ARCHON-2.4.0-x86_64.AppImage
-./ARCHON-2.4.0-x86_64.AppImage                       # application de bureau
-./ARCHON-2.4.0-x86_64.AppImage --cli --version       # ligne de commande
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-x86_64.AppImage
+chmod +x ARCHON-2.5.0-x86_64.AppImage
+./ARCHON-2.5.0-x86_64.AppImage                       # application de bureau
+./ARCHON-2.5.0-x86_64.AppImage --cli --version       # ligne de commande
 ```
 
-Sur arm64, prendre `ARCHON-2.4.0-aarch64.AppImage`. Sans FUSE (conteneur,
+Sur arm64, prendre `ARCHON-2.5.0-aarch64.AppImage`. Sans FUSE (conteneur,
 système minimal) : préfixer par `APPIMAGE_EXTRACT_AND_RUN=1`.
 
 ### Sans droits root (.tar.gz)
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-linux-x86_64.tar.gz
-tar -xzf archon-2.4.0-linux-x86_64.tar.gz
-./archon-2.4.0-linux-x86_64/install.sh              # dans ~/.local ; --prefix DIR pour changer
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-linux-x86_64.tar.gz
+tar -xzf archon-2.5.0-linux-x86_64.tar.gz
+./archon-2.5.0-linux-x86_64/install.sh              # dans ~/.local ; --prefix DIR pour changer
 archon --version
 ```
 
 Ajouter `~/.local/bin` au `PATH` si la commande `archon` n'est pas trouvée.
-Installation pour tout le système : `sudo ./archon-2.4.0-linux-x86_64/install.sh --prefix /usr/local`.
+Installation pour tout le système : `sudo ./archon-2.5.0-linux-x86_64/install.sh --prefix /usr/local`.
 
 ---
 
@@ -187,13 +200,13 @@ Installation pour tout le système : `sudo ./archon-2.4.0-linux-x86_64/install.s
 
 | Fichier | Usage | Taille |
 | --- | --- | ---: |
-| [`ARCHON-2.4.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-windows-x64-setup.exe) | Installateur, Windows 10 et 11 x64 | 13,0 Mo |
-| [`ARCHON-2.4.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-windows-x64.zip) | Version portable, sans installation | 16,4 Mo |
+| [`ARCHON-2.5.0-windows-x64-setup.exe`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64-setup.exe) | Installateur, Windows 10 et 11 x64 | 13,5 Mo |
+| [`ARCHON-2.5.0-windows-x64.zip`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64.zip) | Version portable, sans installation | 17,3 Mo |
 
 Télécharger l'installateur et le lancer, ou depuis PowerShell :
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-windows-x64-setup.exe -OutFile ARCHON-setup.exe
+Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64-setup.exe -OutFile ARCHON-setup.exe
 Get-FileHash .\ARCHON-setup.exe -Algorithm SHA256      # comparer avec SHA256SUMS.txt
 .\ARCHON-setup.exe
 ```
@@ -207,10 +220,10 @@ signé : dans SmartScreen, choisir « Informations complémentaires » puis
 Version portable :
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-windows-x64.zip -OutFile ARCHON.zip
+Invoke-WebRequest -Uri https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-windows-x64.zip -OutFile ARCHON.zip
 Expand-Archive ARCHON.zip -DestinationPath .
-.\ARCHON-2.4.0\archon.exe --version                     # ligne de commande
-.\ARCHON-2.4.0\archon-desktop.exe                       # application de bureau
+.\ARCHON-2.5.0\archon.exe --version                     # ligne de commande
+.\ARCHON-2.5.0\archon-desktop.exe                       # application de bureau
 ```
 
 ---
@@ -219,15 +232,15 @@ Expand-Archive ARCHON.zip -DestinationPath .
 
 | Fichier | Mac | Taille |
 | --- | --- | ---: |
-| [`ARCHON-2.4.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-macos-arm64.dmg) | Apple Silicon (M1 à M4), macOS 11+ | 17,7 Mo |
-| [`ARCHON-2.4.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-macos-x86_64.dmg) | Intel, macOS 10.15+ | 17,7 Mo |
+| [`ARCHON-2.5.0-macos-arm64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-arm64.dmg) | Apple Silicon (M1 à M4), macOS 11+ | 17,9 Mo |
+| [`ARCHON-2.5.0-macos-x86_64.dmg`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-x86_64.dmg) | Intel, macOS 10.15+ | 18,0 Mo |
 
 Ouvrir le `.dmg` et glisser ARCHON dans Applications, ou depuis le Terminal
 (remplacer `arm64` par `x86_64` sur un Mac Intel) :
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/ARCHON-2.4.0-macos-arm64.dmg
-hdiutil attach -nobrowse -mountpoint /tmp/archon-dmg ARCHON-2.4.0-macos-arm64.dmg
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/ARCHON-2.5.0-macos-arm64.dmg
+hdiutil attach -nobrowse -mountpoint /tmp/archon-dmg ARCHON-2.5.0-macos-arm64.dmg
 cp -R /tmp/archon-dmg/ARCHON.app /Applications/
 hdiutil detach /tmp/archon-dmg
 /Applications/ARCHON.app/Contents/MacOS/archon --version
@@ -254,14 +267,14 @@ xattr -dr com.apple.quarantine /Applications/ARCHON.app
 
 | Fichier | Image | Taille |
 | --- | --- | ---: |
-| [`archon-2.4.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-docker-full-amd64.tar.gz) | `archon:2.4.0-full`, amd64, HTTPS | 44,2 Mo |
+| [`archon-2.5.0-docker-full-amd64.tar.gz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-docker-full-amd64.tar.gz) | `archon:2.5.0-full`, amd64, HTTPS | 44,5 Mo |
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-2.4.0-docker-full-amd64.tar.gz
-docker load -i archon-2.4.0-docker-full-amd64.tar.gz               # image archon:2.4.0-full
-docker run -d --name archon -p 8443:8443 -v archon-data:/data archon:2.4.0-full
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-2.5.0-docker-full-amd64.tar.gz
+docker load -i archon-2.5.0-docker-full-amd64.tar.gz               # image archon:2.5.0-full
+docker run -d --name archon -p 8443:8443 -v archon-data:/data archon:2.5.0-full
 docker exec archon cat /data/.archon-tls/ca.pem > archon-ca.pem
-curl --cacert archon-ca.pem https://localhost:8443/v1/health        # {"status": "ok", "version": "2.4.0"}
+curl --cacert archon-ca.pem https://localhost:8443/v1/health        # {"status": "ok", "version": "2.5.0"}
 ```
 
 L'image sert l'API et l'interface web en **HTTPS sur 8443**, avec une autorité
@@ -272,19 +285,22 @@ d'API :
 
 ```sh
 docker rm -f archon
-docker run -d --name archon -p 8443:8443 -v archon-data:/data -e ARCHON_AUTH=api-keys archon:2.4.0-full
+docker run -d --name archon -p 8443:8443 -v archon-data:/data -e ARCHON_AUTH=api-keys archon:2.5.0-full
 docker exec archon archon service add-key alice                     # affiche la clé une seule fois
 ```
 
 Puis, depuis n'importe quel poste où ARCHON est installé :
 
 ```sh
-archon login https://localhost:8443 --ca-file archon-ca.pem        # demande la clé, enregistre le contexte
-archon push sauvegarde.tar && archon ls
+archon login https://localhost:8443 --ca-file archon-ca.pem        # demande la clé, enregistre le profil
+archon store sauvegarde.tar && archon list
 ```
 
+Les options du service passent par des variables `ARCHON_*`, par exemple
+`-e ARCHON_AUTH=oidc -e ARCHON_OIDC_ISSUER=… -e ARCHON_OIDC_CLIENT_ID=archon`
+(voir [OpenID Connect](#administrateurs-et-openid-connect)).
 La ligne de commande est aussi disponible dans l'image :
-`docker run -i --rm archon:2.4.0-full compress - -o - < fichier > fichier.archon`.
+`docker run -i --rm archon:2.5.0-full compress - -o - < fichier > fichier.archon`.
 
 ---
 
@@ -296,8 +312,8 @@ l'édition **full** ; les éditions plus légères sont listées dans
 
 | Fichier | Usage | Taille |
 | --- | --- | ---: |
-| [`archon_engine-2.4.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_engine-2.4.0-py3-none-any.whl) | Paquet pip | < 0,4 Mo |
-| [`archon-full-2.4.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-full-2.4.0.pyz) | Application en un seul fichier | < 0,4 Mo |
+| [`archon_engine-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl) | Paquet pip | 0,4 Mo |
+| [`archon-full-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz) | Application en un seul fichier | 0,5 Mo |
 
 ### Wheel dans un venv
 
@@ -309,7 +325,7 @@ Linux et macOS :
 ```sh
 sudo apt install python3-venv          # Kali, Debian, Ubuntu uniquement
 python3 -m venv ~/.venvs/archon
-~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_engine-2.4.0-py3-none-any.whl
+~/.venvs/archon/bin/pip install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl
 ~/.venvs/archon/bin/archon --version
 ```
 
@@ -317,7 +333,7 @@ Windows (PowerShell) :
 
 ```powershell
 py -m venv $HOME\venvs\archon
-& $HOME\venvs\archon\Scripts\pip.exe install https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_engine-2.4.0-py3-none-any.whl
+& $HOME\venvs\archon\Scripts\pip.exe install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl
 & $HOME\venvs\archon\Scripts\archon.exe --version
 ```
 
@@ -328,13 +344,35 @@ pip installe aussi Click et, avant Python 3.14, `backports.zstd`.
 Une seule application, Click inclus :
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-full-2.4.0.pyz
-python3 archon-full-2.4.0.pyz --version
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz
+python3 archon-full-2.5.0.pyz --version
 ```
 
 Le `.pyz` n'embarque aucun module compilé : sous Python 3.14 il utilise le zstd
 intégré ; avant 3.14, `backports.zstd` s'il est installé, sinon il écrit en zlib
 et refuse les archives zstd avec un message explicite.
+
+---
+
+## SDK web (JavaScript et TypeScript)
+
+Pour intégrer ARCHON dans une application : envoi de fichiers, liste, lecteur
+et décompression dans le navigateur. Types TypeScript inclus, aucune
+dépendance.
+
+| Fichier | Usage | Taille |
+| --- | --- | ---: |
+| [`archon-sdk-2.5.0.tgz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-sdk-2.5.0.tgz) | Paquet npm `@archon/sdk` | 59 ko |
+
+```sh
+npm install https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-sdk-2.5.0.tgz
+```
+
+Le paquet sert côté navigateur (React, Vue, Angular, Svelte, HTML simple) et
+côté serveur (Node.js 18+, Deno, Bun) : `@archon/sdk` (client),
+`@archon/sdk/elements` (composants web) et `@archon/sdk/codec` (format).
+Chaque service ARCHON sert aussi ces fichiers sur `/sdk/`, sans installation.
+Voir [Applications web et mobiles](#applications-web-et-mobiles-sdk).
 
 ---
 
@@ -401,112 +439,243 @@ tail -f app.log | archon live publish app.log - --latency-ms 20 --record
 archon live watch app.log -o -                                    # chaque bloc est vérifié
 archon live link app.log --player                                 # lien expirant vers le lecteur web
 ffmpeg -f v4l2 -i /dev/video0 -c:v libvpx -deadline realtime -f webm - | archon live publish camera.webm
-archon ps                                                         # canaux en cours, spectateurs, débits
+archon channels                                                   # canaux en cours, spectateurs, débits
 ```
 
-Les commandes client visent le contexte courant (voir ci-dessous), sinon
-`http://127.0.0.1:8080`. Pour une commande isolée : `--context NOM`, ou
+Les commandes client visent le profil courant (voir ci-dessous), sinon
+`http://127.0.0.1:8080`. Pour une commande isolée : `-p NOM` (`--profile`), ou
 `--url` avec `--api-key` et `--ca-file ./donnees/.archon-tls/ca.pem`
 (variables `ARCHON_URL`, `ARCHON_API_KEY`, `ARCHON_CA_FILE`).
 
-## Ligne de commande façon Docker
+## Ligne de commande ARCHON
 
-Depuis la 2.4.0, on travaille avec un service ARCHON comme avec un registre
-Docker : on s'y connecte une fois, puis on pousse, récupère, liste et partage
-des fichiers. La compression a lieu **sur votre machine** avant l'envoi, et
-chaque bloc reçu est **vérifié localement** avant d'être écrit.
+Un service ARCHON est un coffre d'archives vérifiables. On s'y connecte une
+fois (un **profil** par service), puis on **stocke**, **restaure**, liste,
+**transfère** et partage des fichiers. La compression a lieu **sur votre
+machine** avant l'envoi, et chaque bloc reçu est **vérifié localement** avant
+d'être écrit.
 
 ```console
 ┌──(kali㉿kali)-[~]
 └─$ echo "$ARCHON_KEY" | archon login https://localhost:8443 --name labo --api-key-stdin --ca-file archon-ca.pem
-Login Succeeded
-Context 'labo': https://localhost:8443, account 'alice', now the current context
+Logged in to https://localhost:8443 as 'alice'
+Profile 'labo' saved, now the current profile
 
 ┌──(kali㉿kali)-[~]
-└─$ archon push sources.tar -m boost
-sources.tar: 3.4 MiB -> 697.7 KiB (20.3%), 1 block, created on https://localhost:8443 (context labo) in 3.6s
+└─$ archon store sources.tar -m boost
+sources.tar: 1.7 MiB -> 436.7 KiB (25.1%), 1 block, created on https://localhost:8443 (profile labo) in 1.7s
 
 ┌──(kali㉿kali)-[~]
-└─$ archon ls
+└─$ archon list
 NAME          SIZE      STORED      RATIO   BLOCKS   MODIFIED
-sources.tar   3.4 MiB   697.7 KiB   20.3%   1        just now
+sources.tar   1.7 MiB   436.7 KiB   25.1%   1        just now
 
 ┌──(kali㉿kali)-[~]
-└─$ archon pull sources.tar -o restaure.tar
-sources.tar: 3.4 MiB -> restaure.tar (every block verified here) in 0.1s
+└─$ archon restore sources.tar -o restaure.tar
+sources.tar: 1.7 MiB -> restaure.tar (every block verified here) in 0.1s
 
 ┌──(kali㉿kali)-[~]
-└─$ archon share sources.tar --ttl 1h
-https://localhost:8443/v1/files/sources.tar?account=alice&expires=1795983051&signature=64xum5BJ…
-Valid until 2026-11-29 21:10; anyone with this link can read 'sources.tar'.
+└─$ archon link sources.tar --ttl 1h
+https://localhost:8443/v1/files/sources.tar?account=alice&expires=1796016891&signature=LPRM164q…
+Valid until 2026-11-30 06:34; anyone with this link can read 'sources.tar'.
 
 ┌──(kali㉿kali)-[~]
-└─$ archon df
+└─$ archon usage
 ACCOUNT   FILES   SIZE      STORED      SAVED             QUOTA       USE%
-alice     1       3.4 MiB   697.7 KiB   2.7 MiB (79.7%)   unlimited   -
+alice     1       1.7 MiB   436.7 KiB   1.3 MiB (74.9%)   unlimited   -
+
+┌──(kali㉿kali)-[~]
+└─$ archon store journal.log --background
+journal.log: 3.9 MiB received by https://localhost:8443 (profile labo) in 0.1s; compressing in the background as job_tojutEXOMgb7yEBe
+Follow it: archon jobs wait job_tojutEXOMgb7yEBe
+
+┌──(kali㉿kali)-[~]
+└─$ archon jobs
+ID                     NAME          STATUS   PROGRESS   SIZE      STORED    CREATED
+job_tojutEXOMgb7yEBe   journal.log   done     100%       3.9 MiB   2.9 MiB   just now
 
 ┌──(kali㉿kali)-[~]
 └─$ archon version
 Client:
- Version:     2.4.0
+ Version:     2.5.0
  Edition:     full (archon-engine)
- Python:      3.14.6
+ Python:      3.11.18
  OS/Arch:     linux/x86_64
 
-Server: https://localhost:8443 (context labo)
- Version:     2.4.0
+Server: https://localhost:8443 (profile labo)
+ Version:     2.5.0
  Protocol:    archon-v2
  Edition:     full
 ```
 
-| Docker | ARCHON | Effet |
-| --- | --- | --- |
-| `docker login` / `logout` | `archon login URL` / `archon logout` | Vérifie l'accès et enregistre le service (contexte) |
-| `docker context ls` / `use` | `archon context ls` / `use NOM` | Plusieurs services : labo, prod, sauvegarde… |
-| `docker push` | `archon push FICHIER [NOM]` | Compresse ici puis stocke ; un dossier part en `DOSSIER.tar`, `-` lit stdin |
-| `docker pull` | `archon pull NOM [-o FICHIER]` | Télécharge, vérifie chaque bloc, écrit atomiquement |
-| `docker image ls` / `rm` | `archon ls [MOTIF…]` / `archon rm NOM…` | Liste (`-q`, `--json`, `-s ratio`) et suppression |
-| `docker cp` | `archon cp SOURCE DEST` | `:NOM` = service courant, `prod:NOM` = autre contexte, entre deux services |
-| `docker system df` / `info` | `archon df` / `archon info` | Espace et gain, limites, modes et codecs du service |
-| `docker version` | `archon version` | Versions du client et du serveur |
-| `docker ps` | `archon ps` | Canaux en direct : spectateurs, débits, ratio |
-| `docker trust inspect` | `archon verify ARCHIVE\|:NOM` | Contrôle complet ; code de sortie non nul si corrompu |
-| `docker completion` | `archon completion bash\|zsh\|fish` | Complétion des commandes, contextes et fichiers |
-| `docker save` / `load` | `archon compress` / `decompress` | Archive locale, sans service |
+| Commande | Effet |
+| --- | --- |
+| `archon login URL` / `archon logout` | Vérifie l'accès et enregistre le service comme profil / oublie sa clé |
+| `archon profile list\|use\|add\|show\|inspect\|remove` | Plusieurs services : labo, prod, sauvegarde… ; `-p NOM` pour une seule commande |
+| `archon store FICHIER\|DOSSIER\|- [NOM]` | Compresse ici puis stocke ; un dossier part en TAR, `-` lit stdin |
+| `archon store … --background` / `archon jobs` | Envoi immédiat, compression ensuite par le service ; `jobs list\|show\|wait\|cancel` |
+| `archon restore NOM [-o FICHIER\|-]` | Télécharge, vérifie chaque bloc, écrit atomiquement |
+| `archon list [MOTIF…]` / `archon delete NOM…` | Liste (`-q`, `--json`, `-s size\|time\|ratio`) et suppression |
+| `archon transfer SOURCE DEST` | `:NOM` = service courant, `prod:NOM` = autre profil ; entre deux services, sans recompression |
+| `archon link NOM --ttl 1d [--player]` | Lien signé et expirant vers le fichier ou le lecteur web, sans compte |
+| `archon usage` / `status` / `version` | Espace économisé et quota / modes, codecs, limites / versions client et serveur |
+| `archon channels` / `archon live` | Canaux en direct / `publish`, `watch`, `link`, `list`, `info`, `stop` |
+| `archon token create\|list\|revoke` | Jetons limités pour les applications (voir [Applications](#applications-web-et-mobiles-sdk)) |
+| `archon verify ARCHIVE\|:NOM` | Contrôle complet ; code de sortie non nul si corrompu |
+| `archon completion bash\|zsh\|fish` | Complétion des commandes, profils et fichiers distants |
+| `archon compress` / `decompress` | Archive locale, sans service |
 
-**Contextes.** `archon login` enregistre l'URL, le compte, la clé d'API et le
+**Profils.** `archon login` enregistre l'URL, le compte, la clé d'API et le
 certificat d'autorité dans `~/.config/archon/contexts.json` sous Linux (droits
 `600` ; autre emplacement avec `ARCHON_CLIENT_CONFIG`).
-Ordre de résolution : `--url`, `--context`, `ARCHON_URL`, `ARCHON_CONTEXT`,
-contexte courant, puis `http://127.0.0.1:8080`. La clé d'`ARCHON_API_KEY`
-n'est jamais envoyée à un contexte enregistré qui a la sienne.
+Ordre de résolution : `--url`, `-p/--profile`, `ARCHON_URL`, `ARCHON_PROFILE`,
+profil courant, puis `http://127.0.0.1:8080`. La clé d'`ARCHON_API_KEY`
+n'est jamais envoyée à un profil enregistré qui a la sienne.
 
 **Usages avancés :**
 
 ```sh
 # Sauvegarde de base de données en flux, sans fichier intermédiaire
-pg_dump -Fc ma_base | archon push - "ma_base-$(date +%F).dump" -m boost
+pg_dump -Fc ma_base | archon store - "ma_base-$(date +%F).dump" -m boost
 
 # Sauvegarde nocturne vérifiée (cron) : échec visible si l'archive est corrompue
-tar -C /etc -c . | archon --context sauvegarde push - "etc-$(date +%F).tar" && \
-    archon --context sauvegarde verify -q ":etc-$(date +%F).tar"
+tar -C /etc -c . | archon -p sauvegarde store - "etc-$(date +%F).tar" && \
+    archon -p sauvegarde verify -q ":etc-$(date +%F).tar"
 
 # Réplication d'un service à l'autre (les blocs sont revérifiés au passage)
-archon cp labo:rapport.pdf prod:
+archon transfer labo:rapport.pdf prod:
 
 # Lien de téléchargement temporaire, sans compte pour le destinataire
-archon share rapport.pdf --ttl 1d
+archon link rapport.pdf --ttl 1d
+
+# Gros fichier depuis un poste lent : envoi brut, compression boost par le service
+archon store capture.pcap -m boost --background && archon jobs wait $(archon jobs list -q)
 
 # Scripts et CI : sorties JSON et noms seuls
-archon ls --json | jq -r '.files[] | select(.stored_size < .size / 2) | .name'   # gain de plus de 50 %
-archon ls -q 'logs-*' | xargs archon rm
+archon list --json | jq -r '.files[] | select(.stored_size < .size / 2) | .name'   # gain de plus de 50 %
+archon list -q 'logs-*' | xargs archon delete
 
 # Volume Docker vers ARCHON
-docker run --rm -v donnees:/d alpine tar -C /d -c . | archon push - donnees.tar
+docker run --rm -v donnees:/d alpine tar -C /d -c . | archon store - donnees.tar
 ```
 
-Les anciennes commandes `archon remote upload|download|list|link|delete`
-restent acceptées : les scripts existants fonctionnent sans changement.
+Les noms de la 2.4 (`push`, `pull`, `ls`, `rm`, `cp`, `share`, `df`, `info`,
+`ps`, `context`, `-c`) et `archon remote …` restent acceptés, avec un
+avertissement, jusqu'à ARCHON 3.0 : les scripts existants fonctionnent sans
+changement.
+
+## Stockage S3 et emplacements
+
+Les archives vont dans un ou plusieurs *espaces de stockage* : un dossier
+(disque, NAS monté) ou un stockage d'objets compatible S3 : AWS S3, MinIO,
+Ceph, Garage, SeaweedFS, Scaleway, OVHcloud, Wasabi, Backblaze B2, Cloudflare
+R2… Des règles choisissent l'espace d'un nouveau fichier selon son compte, son
+nom ou son type ; la lecture trouve un fichier où qu'il soit, et une migration
+vérifiée déplace les fichiers existants.
+
+```sh
+export AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=…          # ou ARCHON_STORE_MEDIAS_*
+archon service storage add medias "s3://archon-medias?endpoint=https://minio.exemple.fr:9000" \
+    --create-bucket --default --storage /srv/archon
+archon service storage route add nas --account "equipe-*" --storage /srv/archon
+archon service storage test medias --storage /srv/archon     # écriture, lecture partielle, suppression
+archon service storage migrate --apply --storage /srv/archon
+archon service storage paths --state-dir /var/lib/archon --storage /srv/archon   # bases du service
+archon service storage show --storage /srv/archon
+```
+
+Les mêmes réglages existent dans la console web (*Administration › Stockage*,
+appliqués sans redémarrage) et dans le code Python (`create_app(stores=…,
+routes=…)`). Avec `redirect=true`, un téléchargement d'archive peut être
+redirigé vers une URL présignée : le client lit directement le bucket.
+
+## Administrateurs et OpenID Connect
+
+Trois façons de contrôler l'accès au service et à sa console web :
+
+- `--auth none` (défaut) : un seul espace partagé, pour un usage local ;
+- `--auth api-keys` : chaque compte a sa clé `ark_…` et son espace isolé ;
+- `--auth oidc` : connexion par le fournisseur d'identité de l'organisation
+  (Keycloak, Authentik, Microsoft Entra ID, Google, Auth0…). La console
+  redirige vers sa page de connexion (PKCE), les applications envoient un
+  jeton d'accès du même fournisseur, et les clés `ark_…` restent valables pour
+  les comptes techniques.
+
+```sh
+export ARCHON_OIDC_CLIENT_SECRET="$SECRET_CLIENT"
+archon service run --storage /srv/archon --tls-auto --auth oidc \
+    --oidc-issuer https://sso.exemple.fr/realms/entreprise --oidc-client-id archon \
+    --admin-role archon-admin --console-access admins
+archon service audit --storage /srv/archon          # connexions, refus, clés, fichiers, liens
+```
+
+Les administrateurs sont choisis par compte (`--admin`), rôle (`--admin-role`),
+groupe (`--admin-group`) ou e-mail (`ARCHON_OIDC_ADMIN_EMAILS`) ;
+`--console-access admins` leur réserve la console. La page *Administration* montre qui est administrateur et pourquoi,
+les identités connectées, les clés d'API, les espaces de stockage et le journal
+d'audit.
+
+## Applications web et mobiles (SDK)
+
+Une application peut laisser ses utilisateurs **envoyer** leurs fichiers
+directement à ARCHON, puis les **lister** et les **lire** dans sa propre
+interface. Sa clé d'API reste sur son serveur : pour chaque utilisateur, ce
+serveur crée un **jeton d'intégration** court et limité (droits, motif de noms,
+types de médias, taille, durée, origines web), révocable à tout moment.
+
+```sh
+archon service run --auth api-keys --storage /srv/archon --cors https://app.exemple.fr \
+    --webhook-url https://app.exemple.fr/webhooks/archon     # secret : ARCHON_WEBHOOK_SECRET
+TOKEN=$(archon token create --name 'user-42-*' --media 'video/*' \
+    -s upload -s read -s list --max-size 2G --processing background --ttl 15m)
+curl -T clip.mp4 -H "Authorization: Bearer $TOKEN" "$ARCHON_URL/v1/files/user-42-clip.mp4?background=1"
+archon token list ; archon token revoke "$TOKEN"
+```
+
+La compression se choisit par envoi ou s'impose par jeton : **en
+arrière-plan** (réponse `202` immédiate, puis tâche à suivre ou webhook
+`job.completed` signé HMAC-SHA256), **par le service pendant l'envoi**, ou
+**dans le navigateur** (seule l'archive voyage). Côté page web, trois
+composants suffisent :
+
+```html
+<script type="module" src="https://archon.exemple.fr/sdk/archon-elements.js"></script>
+<archon-uploader server="https://archon.exemple.fr" token-url="/api/archon-token"
+                 compression="background" prefix="user-42-" accept="video/*" multiple wait></archon-uploader>
+<archon-files server="https://archon.exemple.fr" token-url="/api/archon-token"
+              pattern="user-42-*" player="lecteur"></archon-files>
+<archon-player id="lecteur" server="https://archon.exemple.fr" token-url="/api/archon-token"
+               controls download></archon-player>
+```
+
+Côté serveur (Node.js, Deno, Bun), le même paquet crée les jetons :
+
+```js
+import { ArchonClient } from "@archon/sdk";
+const archon = new ArchonClient({ server: process.env.ARCHON_URL, apiKey: process.env.ARCHON_API_KEY });
+const { token } = await archon.createToken({
+  scopes: ["upload", "read", "list"], names: [`user-${user.id}-*`],
+  maxBytes: 2 * 1024 ** 3, processing: "background", ttl: 900,
+});
+```
+
+L'affichage reste celui de l'application : variables CSS, `::part()`, slots,
+mode `unstyled`, libellés, fonctions activées ou non, événements
+(`archon-progress`, `archon-uploaded`…) et contrôles maison. Les autres
+plateformes utilisent l'API HTTP :
+
+| Plateforme | Intégration |
+| --- | --- |
+| Navigateur : HTML, React, Vue, Angular, Svelte | composants `<archon-*>` ou client `@archon/sdk` |
+| Node.js, Deno, Bun | `@archon/sdk` (jetons, envois, tâches) |
+| Python : Flask, Django, FastAPI | `ArchonClient.create_token`, `upload(background=True)` (wheel ARCHON) |
+| Flutter / Dart, React Native | API HTTP avec jeton ; lecture par `?token=` dans le lecteur vidéo natif |
+| Swift (iOS, macOS), Kotlin (Android) | API HTTP avec jeton (`URLSession`, OkHttp) |
+| Java, Go, Rust, C# / .NET, PHP, Ruby, C++ | API HTTP : création de jetons et vérification des webhooks |
+
+La console web (*Intégration et API › Applications et SDK*) crée les jetons,
+suit les tâches, montre les webhooks et génère le code des composants avec un
+aperçu réel.
 
 ## Commandes
 
@@ -517,55 +686,60 @@ Usage: archon [OPTIONS] COMMAND [ARGS]...
 
   ARCHON lossless compression and streaming.
 
-  Everyday use, like Docker:
-    archon login https://archon.example.com   save a service (context)
-    archon push FILE / pull NAME / ls / rm    store, fetch, list, delete
-    archon cp FILE :  /  cp prod:NAME .       copy to or from a service
-    archon share NAME --ttl 1d                signed link without credentials
-    archon df / info / version / ps           usage, service, versions, live channels
-    archon verify ARCHIVE|:NAME               full integrity check (exit status)
+  Everyday use:
+    archon login https://archon.example.com     save a service as a profile
+    archon store FILE / restore NAME            compress and store / fetch, verify, restore
+    archon list / delete NAME                   stored files
+    archon transfer FILE :  /  prod:NAME .      between this machine and services
+    archon link NAME --ttl 1d                   signed link without credentials
+    archon token create --name 'user-42-*'      scoped token for an application
+    archon store FILE --background / jobs       compressed later by the service
+    archon usage / status / version / channels  space saved, service, versions, live
+    archon verify ARCHIVE|:NAME                 full integrity check (exit status)
 
 Options:
   -V, --version       Show the version and exit.
-  -c, --context TEXT  Service context for this command (env ARCHON_CONTEXT;
-                      see 'archon context ls')
-  --url TEXT          Service URL; overrides contexts (env ARCHON_URL;
-                      default: current context, else http://127.0.0.1:8080)
-  --api-key TEXT      API key (default: the context's, or ARCHON_API_KEY with
+  -p, --profile TEXT  Service profile for this command (env ARCHON_PROFILE;
+                      see 'archon profile list')
+  --url TEXT          Service URL; overrides profiles (env ARCHON_URL;
+                      default: current profile, else http://127.0.0.1:8080)
+  --api-key TEXT      API key (default: the profile's, or ARCHON_API_KEY with
                       --url/ARCHON_URL)
   --ca-file FILE      Also trust this CA (e.g. the service's ca.pem) for https
-                      URLs (default: the context's, or ARCHON_CA_FILE)
+                      URLs (default: the profile's, or ARCHON_CA_FILE)
   --help              Show this message and exit.
 
 Commands:
   benchmark   Benchmark and verify compression/decompression.
+  channels    List your live channels: viewers, rates, ratio, state.
   compare     Compare seeded data and optional FILES against stdlib...
-  completion  Print the shell completion script (like docker completion).
+  completion  Print the shell completion script.
   compress    Compress a file, directory (restores as TAR) or - (stdin).
-  context     Manage named services: URL, API key and CA (like docker...
-  cp          Copy files between this machine and services (like docker cp).
   decompress  Decompress an archive (or - for stdin) to a file or stdout.
+  delete      Delete stored files; prints each deleted name.
   desktop     Open the desktop application, optionally with PATHS queued.
-  df          Show the space used on the service (like docker system df).
   edition     Show the installed edition and the features it includes.
   index       Fully verify an archive and atomically build an optional...
-  info        Describe the service: version, modes, codecs, limits and...
   inspect     Validate and inspect a container, or describe a stored file...
+  jobs        Background uploads: the service compresses them after...
+  link        Print a signed link to NAME that works without credentials...
+  list        List stored files; PATTERNS are wildcards such as '*.mp4'.
   live        Live streaming: publish a stream, watch it as it is produced.
-  login       Check access to a service and save it as a context (like...
-  logout      Forget the API key saved for a context (default: the...
-  ls          List stored files (like docker image ls); PATTERNS are...
-  ps          List live channels: viewers, rates, ratio (like docker ps).
-  pull        Download NAME, verify every block here and write it...
-  push        Compress SOURCE here and store it on the service (like...
+  login       Check access to a service and save it as a profile.
+  logout      Forget the API key saved for a profile (default: the...
+  profile     Manage named services (profiles): URL, API key and CA...
   remote      Use a remote ARCHON service (compression and verification...
-  rm          Delete stored files (like docker rm); prints each deleted...
+  restore     Fetch NAME, verify every block here and restore it atomically.
   serve       Serve a player page (/), seekable media with HTTP Range...
   service     HTTP service: REST API v1, optional web UI, optional accounts.
-  share       Print a signed link to NAME that works without credentials...
+  status      Describe the service: version, modes, codecs, limits and...
+  store       Compress SOURCE here and store it on the service.
   stream      Write decompressed bytes to stdout (errors go to stderr).
+  token       Integration tokens: scoped, expiring credentials for...
+  transfer    Transfer files between this machine and services, or...
+  usage       Show the space used and saved on the service, and the quota.
   verify      Check archives completely: every block checksum and the...
-  version     Show client, platform and server versions (like docker...
+  version     Show client, platform and server versions.
 ```
 
 **Fichiers locaux**
@@ -580,19 +754,20 @@ Commands:
 | `index` | Vérifie toute l'archive et crée un index de lecture partielle (`.aidx`) |
 | `serve` | Lecteur web local : page `/`, média avec HTTP Range `/media`, `/stream`, `/info` |
 
-**Services (façon Docker)**
+**Services**
 
 | Commande | Rôle |
 | --- | --- |
-| `login` / `logout` | Vérifie l'accès à un service et l'enregistre comme contexte / oublie sa clé |
-| `context` | `ls`, `use`, `show`, `create`, `inspect`, `rm` : plusieurs services nommés |
-| `push` / `pull` | Compresse ici et stocke / télécharge et vérifie chaque bloc ici |
-| `ls` / `rm` | Liste (`-q`, `--json`, `-s size\|time\|ratio`, motifs) / supprime |
-| `cp` | Copie entre cette machine et des services, ou entre deux services |
-| `share` | Lien signé et expirant (`--ttl 1h`, `1d`…) utilisable sans compte |
-| `df` / `info` / `version` | Espace et gain / limites, modes, codecs / versions client et serveur |
-| `ps` / `live` | Canaux en direct / `publish`, `watch`, `link`, `list`, `info`, `stop` |
-| `service` | Service HTTP(S) : `run`, `add-key`, `list-keys`, `revoke-key`, `tls`, `health` |
+| `login` / `logout` | Vérifie l'accès à un service et l'enregistre comme profil / oublie sa clé |
+| `profile` | `list`, `use`, `add`, `show`, `inspect`, `remove` : plusieurs services nommés |
+| `store` / `restore` | Compresse ici et stocke (`--background` : par le service) / télécharge et vérifie chaque bloc ici |
+| `list` / `delete` | Liste (`-q`, `--json`, `-s size\|time\|ratio`, motifs) / supprime |
+| `transfer` | Entre cette machine et des services, ou entre deux services |
+| `link` | Lien signé et expirant (`--ttl 1h`, `1d`…) utilisable sans compte |
+| `usage` / `status` / `version` | Espace et gain / limites, modes, codecs / versions client et serveur |
+| `channels` / `live` | Canaux en direct / `publish`, `watch`, `link`, `list`, `info`, `stop` |
+| `token` / `jobs` | Jetons d'intégration / envois en arrière-plan (`list`, `show`, `wait`, `cancel`) |
+| `service` | Service HTTP(S) : `run`, `add-key`, `list-keys`, `revoke-key`, `storage`, `audit`, `tls`, `health` |
 | `remote` | Ancienne interface client (`upload`, `download`, `list`, `link`, `delete`), toujours acceptée |
 
 **Outils**
@@ -638,10 +813,10 @@ Docker contiennent l'édition **full**.
 
 | Édition | Contenu | Wheel | Application `.pyz` |
 | --- | --- | --- | --- |
-| **core** | Compression et décompression : bibliothèque, CLI, lecteur local | [`archon_core-2.4.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_core-2.4.0-py3-none-any.whl) | [`archon-core-2.4.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-core-2.4.0.pyz) |
-| **transfer** | + service HTTP(S), client, comptes, quotas, liens signés, interface web | [`archon_transfer-2.4.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_transfer-2.4.0-py3-none-any.whl) | [`archon-transfer-2.4.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-transfer-2.4.0.pyz) |
-| **live** | + streaming en direct : canaux, spectateurs tardifs, reprise, enregistrement | [`archon_live-2.4.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_live-2.4.0-py3-none-any.whl) | [`archon-live-2.4.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-live-2.4.0.pyz) |
-| **full** | + application de bureau, outils comparatifs, image Docker HTTPS | [`archon_engine-2.4.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon_engine-2.4.0-py3-none-any.whl) | [`archon-full-2.4.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.4.0/archon-full-2.4.0.pyz) |
+| **core** | Compression et décompression : bibliothèque, CLI, lecteur local | [`archon_core-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_core-2.5.0-py3-none-any.whl) | [`archon-core-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-core-2.5.0.pyz) |
+| **transfer** | + service HTTP(S), client, comptes, OpenID Connect, quotas, liens signés, stockage S3, jetons, webhooks, SDK web, interface web | [`archon_transfer-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_transfer-2.5.0-py3-none-any.whl) | [`archon-transfer-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-transfer-2.5.0.pyz) |
+| **live** | + streaming en direct : canaux, spectateurs tardifs, reprise, enregistrement | [`archon_live-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_live-2.5.0-py3-none-any.whl) | [`archon-live-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-live-2.5.0.pyz) |
+| **full** | + application de bureau, outils comparatifs, image Docker HTTPS | [`archon_engine-2.5.0-py3-none-any.whl`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon_engine-2.5.0-py3-none-any.whl) | [`archon-full-2.5.0.pyz`](https://github.com/baysiva/archon-releases/releases/download/v2.5.0/archon-full-2.5.0.pyz) |
 
 `archon edition` indique l'édition installée et ses fonctions.
 
@@ -686,13 +861,13 @@ Toutes les restitutions ont été vérifiées octet par octet (SHA-256).
 - Les builds ne sont pas encore signés : vérifiez les sommes de contrôle.
 
 ```sh
-curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.4.0/SHA256SUMS.txt
+curl -LO https://github.com/baysiva/archon-releases/releases/download/v2.5.0/SHA256SUMS.txt
 sha256sum -c --ignore-missing SHA256SUMS.txt                  # Linux
-shasum -a 256 ARCHON-2.4.0-macos-arm64.dmg                    # macOS : comparer avec SHA256SUMS.txt
+shasum -a 256 ARCHON-2.5.0-macos-arm64.dmg                    # macOS : comparer avec SHA256SUMS.txt
 ```
 
 ```powershell
-Get-FileHash .\ARCHON-2.4.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
+Get-FileHash .\ARCHON-2.5.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
 ```
 
 ## Configuration requise
@@ -714,13 +889,14 @@ Get-FileHash .\ARCHON-2.4.0-windows-x64-setup.exe -Algorithm SHA256   # Windows
 | `.deb` (Kali, Debian, Ubuntu) | `sudo apt remove archon` |
 | `pacman` (Arch et dérivées) | `sudo pacman -R archon-bin` |
 | AppImage | supprimer le fichier `.AppImage` |
-| `.tar.gz` | `./archon-2.4.0-linux-x86_64/install.sh --uninstall` |
+| `.tar.gz` | `./archon-2.5.0-linux-x86_64/install.sh --uninstall` |
 | Windows (installateur) | Paramètres › Applications › ARCHON › Désinstaller |
-| Windows (portable) | supprimer le dossier `ARCHON-2.4.0` |
+| Windows (portable) | supprimer le dossier `ARCHON-2.5.0` |
 | macOS | `rm -rf /Applications/ARCHON.app` et, si créé, `sudo rm /usr/local/bin/archon` |
 | Docker | `docker rm -f archon && docker volume rm archon-data` (supprime aussi les données) |
 | Python | `rm -rf ~/.venvs/archon` |
-| Contextes de la CLI (URL et clés d'API) | `archon context rm NOM`, ou supprimer `~/.config/archon` (Linux), `~/Library/Application Support/archon` (macOS), `%APPDATA%\archon` (Windows) |
+| SDK web | `npm uninstall @archon/sdk` |
+| Profils de la CLI (URL et clés d'API) | `archon profile remove NOM`, ou supprimer `~/.config/archon` (Linux), `~/Library/Application Support/archon` (macOS), `%APPDATA%\archon` (Windows) |
 
 ## Signaler un problème
 
